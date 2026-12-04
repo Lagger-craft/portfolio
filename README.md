@@ -88,15 +88,13 @@ está abierto y devuelto al disparador al cerrar. Sin JavaScript la página sigu
 imágenes quedan visibles dentro de sus tarjetas y el visor —que vive en un `<dialog>`— simplemente no
 se muestra.
 
-**Lo que el visor NO hace:** impedir que descarguen la imagen o que alguien saque una captura de
-pantalla. Si el navegador puede pintar una imagen, se puede guardar (menú contextual, pestaña Network,
-`fetch` desde devtools, imprimir a PDF), y desde HTML/JS no existe forma de bloquear la captura del
-sistema operativo. Las medidas que están acá son **fricción y atribución**, no protección:
-`draggable="false"`, `user-select:none`, menú contextual bloqueado solo sobre las figuras y el visor
-(no en todo el documento), marca de agua con el dominio como texto del DOM, resolución limitada a
-150 dpi y originales fuera del repo. El dato que sí está protegido es el sensible: RUT, número de
-registro, ID y QR redactados. La constancia verificable (el PDF sin redactar, validable por QR) se
-entrega por fuera del sitio, a pedido.
+**Nota para quien mantenga el sitio (no aparece en la página):** las medidas de `draggable=false`,
+`user-select:none`, menú contextual restringido en figuras y visor, marca de agua y 150 dpi son
+**fricción y atribución**, no protección: lo que el navegador pinta se puede guardar, y desde HTML/JS
+no existe forma de bloquear una captura de pantalla del sistema operativo. Por eso el texto visible no
+promete protección: dice que las imágenes son de referencia, que los datos personales están cubiertos y
+que **los archivos originales se adjuntan junto con el CV**. El repo tampoco contiene los originales:
+solo los 6 `-redacted.png`.
 
 ## Capturas de proyectos
 

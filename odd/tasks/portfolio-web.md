@@ -154,6 +154,37 @@ primera linea se ven 4 y la segunda 2, entonces la idea es que se mantenga de ma
 vista." → `#habilidades .skills` usa exactamente 3 columnas por 2 filas en escritorio (6 tarjetas),
 2 columnas en tablet y 1 en móvil; no se agrega ni se quita ninguna tarjeta.
 
+S18 (mi_boleta sale de lo público). Texto exacto del usuario: "Sobre el portfolio que se muestra
+la seccion de Proyectos hay que quitar el enlace y hacer el repositorio privado de mi_boleta. Ademas de
+indicarlo." → el repo se pasó a privado (`gh api -X PATCH repos/Lagger-craft/mi_boleta -f private=true`,
+verificado: `github.com/Lagger-craft/mi_boleta` responde 404 sin sesión) y en el sitio y en el README de
+perfil no queda ningún enlace a él; la tarjeta indica "Repositorio privado · demostración y código, a
+solicitud".
+
+S19 (nota de certificados, registro profesional). Texto exacto: "Sobre la 4 seccion de Ciberseguridad hay
+una nota general sobre la descarga y captura, hay que agregar profesionalismo y remplazar el mensaje,
+Solo indicar que en el caso de requerir los archivos originales se adjuntaran al enviar el CV.
+(Obviamente hazlo con un lenguaje profesional, de momento aqui te estoy anotando ideas)." → la nota
+visible deja de explicar el mecanismo de protección y pasa a decir: las constancias son imágenes de
+referencia con los datos personales y códigos de validación cubiertos, y **los archivos originales se
+adjuntan junto con el CV** cuando hace falta verificarlos. La explicación técnica se mueve al README del
+repo, para quien mantenga el sitio.
+
+S20 (experiencia vigente). Texto exacto: "En la seccion 5 Experiencia hay que remplazar la ultima seccion
+de Desarrollador Full Stack - Perimetros Maitenrehue Ltda. Ya que esta la fecha desde 2023 y debe de ser
+hasta el dia de hoy, indicando que todavia se le esta dando mantencion." → el rango pasa a
+"Marzo 2023 – actualidad · con mantención vigente" y se agrega la línea de mantención continua de la
+plataforma.
+
+S21 (registro de la sección Linux). Texto exacto: "En la seccion 6 Linux: Hay que mejorar ese titulo para
+hacerlo sonar mas serio y cambiar el lenguaje con el que se esta indicando mi experiencia ya que suena
+muy casual. Ademas eso de que lo deje por aburrido deberia ser algo mas como que me limitaba el uso diario
+o no era muy diferente al uso continuo de Windows." → el título pasa a "Linux: cuatro años de uso diario",
+la cabecera de la tabla a "Qué me llevó a cambiar", y el motivo de Linux Mint se reformula como la
+falta de diferencia real frente a Windows en el uso diario y la imposibilidad de intervenir las capas que
+quería entender; se elimina el "me resultaba aburrido" y el "me encantó" del registro casual, en el sitio
+y en el README de perfil.
+
 ## Tasks
 
 - T1 — Reescribir `README.md` del repo de perfil según S1, S2, S3, S4, S5, S9, y enlazar al
@@ -348,3 +379,10 @@ remoto configurado**, así que nada de eso se subió. El README de perfil se pus
 `*-redacted.png`, cero coincidencias de rutas privadas/IPs/IDs/teléfono/MAC en los 17 archivos de
 texto del snapshot (el único hit es el propio patrón `ghp_` dentro del barrido de
 `verify/site_check.py`), y el correo sigue siendo el único dato de contacto intencional.
+
+L30 — El usuario pidió cuatro correcciones de contenido y registro (S18-S21): mi_boleta sin enlace y con
+repo privado (hecho por el padre vía API), la nota de certificados reescrita en registro profesional con
+"los originales se adjuntan junto con el CV", la experiencia de Perímetros Mainterehue Ltda. como
+2023–actualidad con mantención vigente, y la sección Linux retitulada y redactada en serio, con el motivo
+de Mint reformulado. Las mismas correcciones se aplicaron al README de perfil para que GitHub y el
+portafolio no se contradigan.
