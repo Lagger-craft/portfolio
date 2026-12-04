@@ -185,6 +185,13 @@ falta de diferencia real frente a Windows en el uso diario y la imposibilidad de
 quería entender; se elimina el "me resultaba aburrido" y el "me encantó" del registro casual, en el sitio
 y en el README de perfil.
 
+S22 (eufemismo del ocio digital). Texto exacto del usuario: "Sobre la mencion que se hace a cachy os y
+que entre todo el trabajo que hago y que indica juegos con anticheat, se podria remplazar por el osio.
+Alguna otra palabra que mencione indirectamente los videojuegos." → "(entre él, juegos con anticheat)"
+se reemplaza por "(entre él, entretenimiento interactivo que exige validación a nivel de kernel)":
+menciona el uso real sin nombrar videojuegos ni juegos, y sigue siendo técnicamente cierto (anti-cheat
+de kernel, que es lo que ata ese soporte a systemd). Aplica al sitio y al README de perfil.
+
 ## Tasks
 
 - T1 — Reescribir `README.md` del repo de perfil según S1, S2, S3, S4, S5, S9, y enlazar al
@@ -386,3 +393,10 @@ repo privado (hecho por el padre vía API), la nota de certificados reescrita en
 2023–actualidad con mantención vigente, y la sección Linux retitulada y redactada en serio, con el motivo
 de Mint reformulado. Las mismas correcciones se aplicaron al README de perfil para que GitHub y el
 portafolio no se contradigan.
+
+L31 — Aplicado S22 en `index.html` y en el README de perfil. Además el usuario pidió cerrar el verifier
+que seguía corriendo sobre el slice de diseño (2 horas de corrida): se canceló la tarea `mx8e0bh3-5-471h`
+sin veredicto. Consecuencia registrada: S14-S17 quedan verificados por el checker determinista, los
+probes de DOM/foco/zoom y los renders medidos por el padre, **sin** verifier independiente y **sin**
+recibo de revisión nativa para `f6c0039` (lineage `review-d4f907a48c32b57d` sigue abierto en
+`collecting`). Eso es disposición del usuario, no un paso pendiente que el padre vaya a reintentar.
