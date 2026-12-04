@@ -1,0 +1,8 @@
+_site/
+.fontsrc/
+node_modules/
+package-lock.json
+
+drafts/
+*.swp
+.DS_Store

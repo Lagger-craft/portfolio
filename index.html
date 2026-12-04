@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francisco Arriagada — Ingeniero en Informática · Linux · Self-hosting · IA en terminal</title>
+<meta name="description" content="Curriculum y portafolio de Francisco Arriagada, Ingeniero en Informática (DuocUC). Desarrollo full stack, self-hosting, IA aplicada desde la terminal y bases de ciberseguridad con certificaciones.">
+<meta name="color-scheme" content="dark light">
+<!--
+  Sitio estático de curriculum. Sin dependencias externas: CSS inline, fuentes auto-hospedadas en
+  assets/fonts (Iosevka bajo OFL-1.1 y Hack Nerd Font Mono bajo MIT) y cero scripts obligatorios:
+  sin JS la página queda completa y el visor de certificados no se muestra. Las imágenes de
+  certificados publicadas son las versiones redactadas de assets/certificados/*-redacted.png
+  (ver odd/tasks/portfolio-web.md, S6).
+-->
+<style>
+  /* S14 — tipografía propia, auto-hospedada: sin CDN ni import de fuentes remotas.
+     font-display:swap para que el texto se pinte con la pila del sistema mientras carga. */
+  @font-face{
+    font-family:"Iosevka";
+    src:url(./assets/fonts/iosevka-latin-400.woff2) format("woff2");
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:"Iosevka";
+    src:url(./assets/fonts/iosevka-latin-700.woff2) format("woff2");
+    font-weight:700; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:"Hack Nerd Font Mono";
+    src:url(./assets/fonts/hack-nerd-mono-400.woff2) format("woff2");
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:"Hack Nerd Font Mono";
+    src:url(./assets/fonts/hack-nerd-mono-700.woff2) format("woff2");
+    font-weight:700; font-style:normal; font-display:swap;
+  }
+  :root{
+    --bg:#0e1116; --bg-elev:#161b23; --bg-elev-2:#1d242e;
+    --fg:#e8edf4; --fg-dim:#b3bdc9; --fg-mute:#8b97a6;
+    --accent:#5ad1b0; --accent-2:#7aa2f7; --warn:#f0b45a;
+    --line:#2a323d; --line-soft:#222933;
+    --radius:14px; --maxw:68rem;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+    --font-text:"Iosevka",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:"Hack Nerd Font Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f7f8fa; --bg-elev:#ffffff; --bg-elev-2:#eef1f5; --fg:#14181f; --fg-dim:#3c4653;
+           --fg-mute:#5b6674; --accent:#0f7a5f; --accent-2:#2a5bbf; --warn:#8a5a10;
+           --line:#d3d9e2; --line-soft:#e3e7ee; --shadow:0 1px 2px rgba(16,24,40,.08),0 8px 24px rgba(16,24,40,.08); }
+  }
+  *,*::before,*::after{ box-sizing:border-box }
+  html{ -webkit-text-size-adjust:100% }
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:var(--font-text); font-size:1rem; font-weight:400; line-height:1.65;
+  }
+  /* Hack Nerd Font Mono en código, etiquetas de stack, chips, captions y marcadores de sección. */
+  code,kbd,pre,.mono,.tag,.chips li,.status,figcaption,.sec-num,.prompt,
+  .visor-title,.visor-mark,.vbtn,.vzoom{ font-family:var(--font-mono) }
+  a{ color:var(--accent-2) }
+  a:focus-visible,button:focus-visible,summary:focus-visible,.card:focus-within{
+    outline:3px solid var(--accent); outline-offset:3px; border-radius:6px;
+  }
+  .skip{
+    position:absolute; left:-999px; top:0; z-index:5; background:var(--bg-elev); color:var(--fg);
+    padding:.7rem 1rem; border:1px solid var(--line); border-radius:8px;
+  }
+  .skip:focus{ left:1rem; top:1rem }
+  .wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:clamp(1rem,4vw,2.25rem) }
+  header.site{ border-bottom:1px solid var(--line); background:linear-gradient(180deg,var(--bg-elev),var(--bg)) }
+  .hero{ padding-block:clamp(2.5rem,7vw,4.5rem) }
+  h1{ font-size:clamp(1.9rem,5.5vw,3rem); line-height:1.12; margin:0 0 .6rem; letter-spacing:-.03em }
+  .prompt{ font-family:var(--font-mono); font-size:.86rem; color:var(--fg-mute); margin:0 0 .8rem }
+  .prompt b{ color:var(--accent); font-weight:700 }
+  .role{ color:var(--accent); font-weight:600; margin:0 0 1rem }
+  .lede{ color:var(--fg-dim); max-width:54ch; margin:0 0 1.6rem }
+  .chips{ display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; padding:0; margin:0 0 1.6rem }
+  .chips li{ border:1px solid var(--line); background:var(--bg-elev-2); border-radius:999px;
+             padding:.34rem .8rem; font-family:var(--font-mono); font-size:.8rem; color:var(--fg-dim) }
+  .actions{ display:flex; flex-wrap:wrap; gap:.7rem }
+  .btn{ display:inline-block; text-decoration:none; font-weight:600; border-radius:10px;
+        padding:.65rem 1.1rem; border:1px solid var(--line); background:var(--bg-elev-2); color:var(--fg) }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:#06231b }
+  @media (prefers-color-scheme: light){ .btn.primary{ color:#fff } }
+  nav.toc{ position:sticky; top:0; z-index:3; background:color-mix(in srgb,var(--bg) 88%,transparent);
+           backdrop-filter:blur(6px); border-bottom:1px solid var(--line-soft) }
+  nav.toc ol{ display:flex; gap:.2rem; overflow-x:auto; list-style:none; margin:0; padding:.5rem 0 }
+  nav.toc a{ display:block; white-space:nowrap; text-decoration:none; color:var(--fg-mute);
+             font-family:var(--font-mono); font-size:.84rem; padding:.4rem .7rem; border-radius:8px }
+  nav.toc a:hover{ color:var(--fg); background:var(--bg-elev-2) }
+  main{ padding-block:clamp(2rem,5vw,3rem) }
+  section{ margin-bottom:clamp(2.5rem,6vw,4rem) }
+  h2{ font-size:clamp(1.35rem,3vw,1.7rem); margin:0 0 .35rem; letter-spacing:-.02em }
+  /* Numeración de secciones (01, 02…) y guía fina bajo el título: personalidad sin ornamento. */
+  .sec-num{ font-family:var(--font-mono); font-weight:700; font-size:.6em; color:var(--accent);
+            letter-spacing:0; margin-right:.4rem; vertical-align:.16em }
+  section > h2::after{ content:""; display:block; width:min(100%,20rem); height:1px;
+                       margin:.55rem 0 .85rem;
+                       background:linear-gradient(90deg,var(--accent),var(--line) 4rem,var(--line-soft)) }
+  .kicker{ color:var(--fg-mute); font-size:.9rem; margin:0 0 1.4rem }
+  h2 + .kicker::before{ content:"▸ "; font-family:var(--font-mono); color:var(--accent) }
+  h3{ font-size:1.05rem; margin:0 0 .2rem; letter-spacing:-.01em }
+  .grid{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)) }
+  .card{ background:var(--bg-elev); border:1px solid var(--line); border-radius:var(--radius);
+         padding:1.15rem 1.2rem; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:.55rem }
+  .card-head{ display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap }
+  .card p{ margin:0; color:var(--fg-dim); font-size:.94rem }
+  .status{ font-family:var(--font-mono); font-size:.74rem; font-weight:700; letter-spacing:.03em;
+           text-transform:uppercase; border-radius:6px; padding:.18rem .45rem;
+           border:1px solid var(--line); color:var(--fg-mute); background:var(--bg-elev-2) }
+  .status.live{ color:var(--accent); border-color:color-mix(in srgb,var(--accent) 45%,var(--line)) }
+  .status.beta{ color:var(--warn); border-color:color-mix(in srgb,var(--warn) 45%,var(--line)) }
+  .status.frozen,.status.private{ color:var(--fg-mute) }
+  .tag{ font-family:var(--font-mono); font-size:.78rem; color:var(--fg-mute) }
+  ul.plain{ list-style:none; padding:0; margin:0 }
+  .print-only{ display:none }
+  .timeline{ border-left:2px solid var(--line); margin:0; padding:0 0 0 1.1rem; display:grid; gap:1.4rem }
+  .timeline > li{ list-style:none; position:relative }
+  .timeline > li::before{ content:""; position:absolute; left:calc(-1.1rem - 6px); top:.5rem; width:10px; height:10px;
+                          border-radius:50%; background:var(--accent) }
+  .when{ color:var(--fg-mute); font-size:.85rem; margin:.1rem 0 .5rem }
+  .timeline ul{ margin:.4rem 0 0; padding-left:1.1rem; color:var(--fg-dim); font-size:.94rem }
+  .scroll-x{ overflow-x:auto; -webkit-overflow-scrolling:touch }
+  .scroll-x:focus-visible{ outline:3px solid var(--accent); outline-offset:3px }
+  table{ width:100%; border-collapse:collapse; font-size:.93rem }
+  /* El mínimo va atado a la región desplazable, no al elemento: así una tabla nueva fuera de
+     .scroll-x no fuerza desborde horizontal en pantallas chicas. 34rem ~= 544px, el ancho real
+     medido de la tabla más ancha (la de configuración de IA). */
+  .scroll-x table{ min-width:34rem }
+  /* En celular angosto conviene que la tabla se comprima y haga wrap antes que obligar a
+     deslizar: el scroll queda como recurso de tablets, no como única forma de leer. */
+  @media (max-width:34rem){
+    .scroll-x{ overflow:visible }
+    .scroll-x table{ min-width:0 }
+    .scroll-x thead{ position:absolute; width:1px; height:1px; overflow:hidden;
+                    clip-path:inset(50%); white-space:nowrap }
+    .scroll-x tbody, .scroll-x tr, .scroll-x td{ display:block }
+    .scroll-x tr{ padding:.55rem 0; border-bottom:1px solid var(--line-soft) }
+    .scroll-x td{ border:0; padding:.1rem 0 }
+    .scroll-x td[data-label]:not([data-label=""])::before{ content:attr(data-label) " \2009\00b7 ";
+      color:var(--fg-mute); font-family:var(--font-mono); font-size:.78rem;
+      text-transform:uppercase; letter-spacing:.04em }
+  }
+  caption{ text-align:left; color:var(--fg-mute); font-size:.85rem; padding-bottom:.5rem }
+  th,td{ text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line-soft); vertical-align:top }
+  thead th{ color:var(--fg-mute); font-weight:600; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em }
+  .certs{ display:grid; gap:1rem; align-items:start;
+           grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)) }
+  figure{ margin:0; background:var(--bg-elev); border:1px solid var(--line); border-radius:var(--radius);
+          overflow:hidden; box-shadow:var(--shadow) }
+  /* Cada certificado conserva SU proporción: con un aspect-ratio fijo el retrato del título
+     se encajaba en una caja 4:3 y quedaban bandas negras a los lados. height:auto usa la
+     relación real de width/height, así que la imagen llena su tarjeta sin bandas. */
+  figure img{ display:block; width:100%; height:auto; background:#0b0d11 }
+  figure img[data-orientation="portrait"]{ width:auto; max-width:100%; max-height:26rem;
+                                           margin-inline:auto; padding-block:.75rem }
+  figcaption{ padding:.7rem .85rem; font-family:var(--font-mono); font-size:.8rem; color:var(--fg-dim);
+              border-top:1px solid var(--line-soft) }
+  figcaption b{ display:block; color:var(--fg); font-size:.9rem; margin-bottom:.15rem }
+  /* S15 — la tarjeta entera es el disparador accesible (Enter y Espacio la abren solos).
+     Sin JS el botón queda inerte, pero la imagen sigue visible y el <dialog> cerrado no ocupa espacio. */
+  .cert-trigger{ display:block; width:100%; margin:0; padding:0; border:0; background:transparent;
+                 color:inherit; font:inherit; cursor:zoom-in; -webkit-appearance:none; appearance:none }
+  .cert-trigger:focus-visible{ outline:3px solid var(--accent); outline-offset:-4px }
+  /* S16 — disuasión de descarga solo sobre la galería y el visor, nunca en toda la página. */
+  .certs,.visor{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
+  /* S15 — visor tipo carta. Todo lo estilado vive dentro del <dialog>: sin JS no se muestra
+     y no deja huecos ni controles a la vista. */
+  .visor{ padding:0; border:1px solid var(--line); background:var(--bg-elev); color:var(--fg);
+          border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
+          width:min(94vw,74rem); max-width:none; max-height:92vh }
+  .visor[open]{ display:flex; flex-direction:column }
+  .visor::backdrop{ background:color-mix(in srgb,#000 60%,transparent) }
+  body.viewer-open{ overflow:hidden }
+  .visor-bar{ display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap;
+              padding:.55rem .7rem; border-bottom:1px solid var(--line); background:var(--bg-elev-2) }
+  .visor-title{ margin:0; font-size:.84rem; color:var(--fg) }
+  .visor-tools{ display:flex; align-items:center; gap:.4rem; flex-wrap:wrap }
+  .vbtn{ font-size:.8rem; line-height:1; color:var(--fg); background:var(--bg-elev);
+         border:1px solid var(--line); border-radius:8px; padding:.45rem .6rem; cursor:pointer }
+  .vbtn:hover{ color:var(--accent); border-color:color-mix(in srgb,var(--accent) 55%,var(--line)) }
+  .vzoom{ font-size:.8rem; color:var(--fg-mute); min-width:3.6rem; text-align:center }
+  .visor-stage{ position:relative; flex:1 1 auto; min-height:0; height:min(64vh,38rem); overflow:hidden;
+                background:var(--bg-elev-2); cursor:grab; touch-action:none }
+  .visor-stage:active{ cursor:grabbing }
+  .visor-stage img{ position:absolute; left:0; top:0; max-width:none; max-height:none;
+                    transform-origin:0 0; pointer-events:none; -webkit-user-drag:none }
+  /* Marca de agua: texto del dominio en el DOM, sobre la imagen, con fondo sólido (AA en ambos esquemas). */
+  .visor-mark{ position:absolute; left:.6rem; bottom:.6rem; z-index:2; margin:0; pointer-events:none;
+               font-size:.76rem; color:var(--fg); background:var(--bg);
+               border:1px solid var(--line); border-radius:8px; padding:.26rem .55rem }
+  .note{ border-left:3px solid var(--accent); background:var(--bg-elev); padding:.8rem 1rem;
+         border-radius:0 10px 10px 0; color:var(--fg-dim); font-size:.92rem }
+  /* S17 — Habilidades técnicas: 3 columnas × 2 filas en escritorio (las mismas 6 tarjetas),
+     2 en tablet angosta y 1 en móvil. Las otras grillas (#proyectos, #servidores, .certs)
+     conservan su auto-fit. */
+  #habilidades .skills{ display:grid; gap:.9rem; grid-template-columns:repeat(3,1fr) }
+  @media (max-width:60rem){ #habilidades .skills{ grid-template-columns:repeat(2,1fr) } }
+  @media (max-width:34rem){ #habilidades .skills{ grid-template-columns:1fr } }
+  .skill{ background:var(--bg-elev); border:1px solid var(--line); border-radius:var(--radius); padding:.9rem 1rem }
+  .skill h3{ margin-bottom:.35rem }
+  .skill p{ margin:0; color:var(--fg-dim); font-size:.9rem }
+  footer.site{ border-top:1px solid var(--line); padding-block:2rem; color:var(--fg-mute); font-size:.88rem }
+  @media (max-width:30rem){
+    .card,.skill,.note{ border-radius:10px }
+    nav.toc a{ font-size:.85rem }
+  }
+  @media (prefers-reduced-motion: no-preference){
+    html{ scroll-behavior:smooth }
+    a{ transition:color .18s ease }
+    nav.toc a{ transition:color .18s ease,background-color .18s ease }
+    .btn{ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease }
+    .btn:hover{ transform:translateY(-2px) }
+    .chips li{ transition:border-color .18s ease,color .18s ease }
+    .card,.skill,figure{ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease }
+    .card:hover,.skill:hover,figure:hover{ transform:translateY(-2px); box-shadow:var(--shadow),0 0 0 1px var(--line) }
+    .card:hover,.skill:hover{ border-color:color-mix(in srgb,var(--accent) 40%,var(--line)) }
+    .cert-trigger img{ transition:filter .18s ease }
+    .cert-trigger:hover img{ filter:brightness(1.05) }
+    .vbtn{ transition:border-color .18s ease,color .18s ease }
+    /* Revelado al entrar en viewport. .reveal se muestra por defecto: solo se desplaza cuando
+       el JS agregó la clase de control (html.js) y el observer está corriendo. No se anima
+       opacidad: el contenido nunca queda invisible, ni sin JS ni a media transición.
+       Se anima la propiedad `translate` para no pisar el transform del hover. */
+    .reveal{ transition:translate .45s ease;
+             transition-delay:calc(var(--reveal-delay,0) * 70ms) }
+    .card.reveal,.skill.reveal,figure.reveal{
+      transition:translate .45s ease,transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+      transition-delay:calc(var(--reveal-delay,0) * 70ms),0s,0s,0s }
+    html.js .reveal:not(.is-in){ translate:0 12px }
+  }
+  @media print{
+    :root{ --bg:#fff; --bg-elev:#fff; --bg-elev-2:#f2f4f7; --fg:#111; --fg-dim:#333; --fg-mute:#555;
+           --line:#c9ced6; --line-soft:#e2e6ea; --accent:#0f7a5f; --accent-2:#1a4fa0; --warn:#8a5a10; --shadow:none }
+    nav.toc,.actions,.skip,.prompt{ display:none }
+    /* En papel no hay animación ni visor: todo el contenido queda visible y quieto. */
+    *,*::before,*::after{ transition:none !important; animation:none !important }
+    html.js .reveal{ opacity:1 !important; translate:none !important }
+    .visor{ display:none !important }
+    body{ font-size:10.5pt; line-height:1.45 }
+    /* La galería de certificados es para pantalla: en impresión queda la lista de texto
+       (.print-only) y el PDF cierra en pocas páginas. */
+    #ciberseguridad .certs,#ciberseguridad .note{ display:none }
+    .print-only{ display:block }
+    header.site .hero{ padding-block:0.8rem }
+    h1{ font-size:1.5rem }
+    .lede{ max-width:none }
+    main{ padding-block:0.6rem }
+    section{ margin-bottom:0.9rem }
+    .card,.skill,figure,.note{ box-shadow:none; break-inside:avoid }
+    /* En papel las grillas van en dos columnas: sin eso cada tarjeta ocupa su propia línea
+       y el curriculum se estira a 10 páginas. */
+    .grid,.skills,.certs,#habilidades .skills{ grid-template-columns:1fr 1fr }
+    .card p{ font-size:.92em }
+    .chips{ margin-bottom:.6rem }
+    .timeline{ gap:.5rem }
+    p.kicker{ margin-bottom:.6rem }
+    a{ text-decoration:none }
+    @page{ margin:14mm }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site">
+  <div class="wrap hero">
+    <p class="prompt" aria-hidden="true"><b>$</b> whoami</p>
+    <h1>Francisco Arriagada</h1>
+    <p class="role">Ingeniero en Informática · DuocUC</p>
+    <p class="lede">
+      Desarrollo full stack y automatización personal: mantengo mi propio servidor, trabajo con IA
+      <b>exclusivamente desde la terminal</b> y convierto problemas cotidianos en herramientas que
+      funcionan sin depender de la nube.
+    </p>
+    <ul class="chips" aria-label="Áreas de trabajo">
+      <li>Linux · 4 años</li><li>Self-hosting</li><li>IA en terminal</li><li>MERN / Full Stack</li>
+      <li>Flutter · OCR on-device</li><li>Ciberseguridad aplicada</li><li>Pi · gentleman programming</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="#proyectos">Ver proyectos</a>
+      <a class="btn" href="#ciberseguridad">Certificaciones</a>
+      <a class="btn" href="#contacto">Contacto</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Secciones">
+  <div class="wrap">
+    <ol>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#servidores">Servidores locales</a></li>
+      <li><a href="#ia">IA que uso</a></li>
+      <li><a href="#ciberseguridad">Ciberseguridad</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#linux">Linux</a></li>
+      <li><a href="#educacion">Educación</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="contenido" class="wrap">
+
+  <section id="proyectos" aria-labelledby="h-proyectos">
+    <h2 id="h-proyectos"><span class="sec-num" aria-hidden="true">01</span> Proyectos</h2>
+    <p class="kicker">Cinco cosas que estoy haciendo hoy, con su estado real.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><h3>Ana</h3><span class="status live">Activo</span></div>
+        <p>Asistente virtual para Linux/Wayland: chat multi-proveedor (OpenAI, Anthropic, Xiaomi MiMo u
+          Ollama local), voz con STT/TTS locales, visión con modelos locales, TUI y overlay waifu
+          layer-shell. Probada a diario en Void Linux + KDE Plasma 6.</p>
+        <p class="tag">Python · Wayland · Textual · layer-shell</p>
+        <p><a href="https://github.com/Lagger-craft/Ana">github.com/Lagger-craft/Ana</a></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>OfertasTelefonos</h3><span class="status live">Activo</span></div>
+        <p>Rastreador diario de precios de Galaxy S23 reacondicionados con bandas de presupuesto
+          configurables. Solo librería estándar, snapshots fechados y gráficos en una página estática:
+          nada corre en la nube ni depende de CI.</p>
+        <p class="tag">Python stdlib · datos fechados · página estática</p>
+        <p><a href="https://github.com/Lagger-craft/OfertasTelefonos">github.com/Lagger-craft/OfertasTelefonos</a></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>mi_boleta</h3><span class="status beta">Beta cerrada</span></div>
+        <p>App Flutter que lee boletas chilenas con OCR on-device (Google ML Kit) y registra gastos en
+          pesos, 100% local, sin backend. Funcional en celular; versión free y pro, en camino a
+          Play Store.</p>
+        <p class="tag">Flutter · ML Kit · parser de montos (IVA, Neto, RUT)</p>
+        <p><a href="https://github.com/Lagger-craft/mi_boleta">github.com/Lagger-craft/mi_boleta</a></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>ImmichGallery</h3><span class="status live">En producción local</span></div>
+        <p>Servidor web liviano en Flask para explorar y administrar el contenido de un Immich
+          self-hosted: ver fotos y videos, ordenar, filtrar, crear álbumes, subir con cola en
+          background y borrar, con login propio. Reemplazó al reproductor de música web que mantenía
+          antes (MusicServer-Local), del que conserva solo la base.</p>
+        <p class="tag">Flask · gunicorn · scrypt + CSRF + rate limiting · proxy de medios validado · Docker</p>
+        <p class="tag">Repo privado por ahora</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>mango-desktop</h3><span class="status frozen">Sin mantenimiento</span></div>
+        <p>Escritorio completo con MangoWM + Quickshell: panel reservado por pantalla, wallpapers con
+          mpvpaper, wofi y foot. Queda como referencia documentada; migré a Hyprland.</p>
+        <p class="tag">MangoWM · Quickshell · Shell</p>
+        <p><a href="https://github.com/Lagger-craft/mango-desktop">github.com/Lagger-craft/mango-desktop</a></p>
+      </article>
+    </div>
+    <p class="note" style="margin-top:1.2rem">
+      Parte del trabajo sigue en repos privados (cliente, infraestructura y herramientas internas).
+      Se abren cuando tienen código que valga la pena mostrar.
+    </p>
+  </section>
+
+  <section id="servidores" aria-labelledby="h-serv">
+    <h2 id="h-serv"><span class="sec-num" aria-hidden="true">02</span> Servidores locales</h2>
+    <p class="kicker">
+      Los tres stacks que sostengo (Immich, ImmichGallery y Syncthing) más el servidor WireGuard de
+      acceso remoto, en un servidor propio que escribo y mantengo en <span class="mono">ServersLocal</span>.
+      El trabajo pendiente es que se adapten solos: que cada dispositivo llegue a los servicios sin
+      importar la red ni la dirección IP desde la que estén.
+    </p>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><h3>Immich</h3><span class="status live">Corriendo</span></div>
+        <p>Fotos y videos self-hosted (server + base de datos + redis/valkey), con scripts propios de
+          respaldo y de inventario. El backup se guarda en un disco aparte y se valida (gzip y
+          restore probados) antes de confiar en él.</p>
+        <p class="tag">Docker Compose · PostgreSQL · scripts de backup verificados</p>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>ImmichGallery</h3><span class="status live">Corriendo</span></div>
+        <p>La capa web que uso a diario sobre Immich, endurecida para acceso restringido: sesión con
+          contraseña hasheada, bloqueo de cuenta por intentos fallidos, rate limiting en endpoints
+          sensibles, CSRF, headers de seguridad, SSRF revalidado en cada request y subidas validadas.</p>
+        <p class="tag">Flask · gunicorn · 14/14 tests + humo real contra Immich</p>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Syncthing</h3><span class="status live">Corriendo</span></div>
+        <p>Sincronización de archivos entre los dispositivos de la casa y el servidor, con la GUI
+          escuchando solo en el propio host.</p>
+        <p class="tag">Docker · bind local-only</p>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Acceso remoto: WireGuard propio</h3><span class="status beta">En montaje</span></div>
+        <p>Estoy pasando del acceso por tailnet a un servidor WireGuard propio con panel de
+          administración (wg-easy), DNS propio para los clientes WireGuard y un servicio DDNS
+          gratuito para que el endpoint no dependa de la IP que asigna el proveedor. Verifiqué antes
+          que mi conexión no está detrás de CGNAT, así que alcanza con exponer un único puerto UDP.</p>
+        <p class="tag">wg-easy · WireGuard · DDNS · AdGuard Home como DNS remoto previsto</p>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Arranque y recuperación</h3><span class="status beta">Adaptando</span></div>
+        <p>Para self-hosting prefiero <b>systemd</b>: units y timers declarativos para levantar los stacks,
+          programar los respaldos y volver a dejar todo arriba después de un reinicio. Los binds van con
+          sintaxis larga (<span class="mono">create_host_path: false</span>) para que compose falle claro
+          en vez de crear carpetas vacías, y hay reintentos mientras la interfaz de red no tiene dirección.
+          Cuando el host es Void Linux lo adapté a <b>runit</b>, con puertas de montaje y de red que fallan
+          cerrado antes de tocar la base de datos.</p>
+        <p class="tag">systemd (preferido) · runit · Docker Compose · verificación post-reboot</p>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Tailscale</h3><span class="status live">Sigue en uso</span></div>
+        <p>Uso Tailscale para el acceso remoto seguro a los servicios del servidor y como red de
+          respaldo mientras monto el WireGuard propio.</p>
+        <p class="tag">VPN · sin exposición de puertos al público</p>
+      </article>
+    </div>
+    <p class="note" style="margin-top:1.2rem">
+      A propósito: este sitio no publica direcciones IP, hostnames, puertos abiertos ni esquemas de
+      subred del servidor. Con esos datos un portafolio se convierte en un mapa para atacar la casa.
+    </p>
+  </section>
+
+  <section id="ia" aria-labelledby="h-ia">
+    <h2 id="h-ia"><span class="sec-num" aria-hidden="true">03</span> IA que uso</h2>
+    <p class="kicker">
+      Todo desde la terminal. Pago el plan <b>OpenCode Go</b> y uso su API key dentro de
+      <b>Gentle-Shell</b> (la capa sobre <b>Pi</b>): ese es el proveedor por el que llaman los modelos,
+      tanto en la sesión principal como en los agentes delegados y en la revisión automática.
+    </p>
+    <div class="scroll-x" role="region" aria-label="Tabla, se puede desplazar horizontalmente" tabindex="0">
+    <table>
+      <caption>Cómo reparto los modelos según el trabajo.</caption>
+      <thead><tr><th scope="col">Rol</th><th scope="col">Modelo</th><th scope="col">Cuándo lo uso</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Rol">Orquestador (sesión principal)</td><td data-label="Modelo" class="mono">Qwen3.8-flash</td>
+          <td data-label="Cuándo lo uso">La conversación que planifica, decide el ruteo, arma las tareas y cierra el trabajo: es la
+            que mantiene el contexto del proyecto.</td></tr>
+        <tr><td data-label="Rol">Trabajo delegado</td><td data-label="Modelo" class="mono">glm-5.3-flash</td>
+          <td data-label="Cuándo lo uso">Segundo modelo del flujo diario, para unidades acotadas que salen afuera (explorar código,
+            editar un archivo o un bloque). Es el rol que le di al repartir los modelos, no algo que la
+            config fije por nombre.</td></tr>
+        <tr><td data-label="Rol">Apoyo y revisión</td><td data-label="Modelo" class="mono">mimo-v2.6-flash</td>
+          <td data-label="Cuándo lo uso">Cuando conviene por costo o velocidad de respuesta, y como modelo de los lentes de la
+            revisión automática de código.</td></tr>
+        <tr><td data-label="Rol">Agente</td><td data-label="Modelo" class="mono">Pi</td>
+          <td data-label="Cuándo lo uso">Agente de IA principal, con su configuración <b>gentleman programming</b>: un set de reglas
+            de trabajo que le agregué (planificar por tareas, delegar en subagentes, revisar antes de
+            cerrar).</td></tr>
+        <tr><td data-label="Rol">Capa sobre Pi</td><td data-label="Modelo" class="mono">Gentle-Shell</td>
+          <td data-label="Cuándo lo uso">El envoltorio que uso sobre Pi; ahí entra la API key de OpenCode Go.</td></tr>
+        <tr><td data-label="Rol">Ya no uso</td><td data-label="Modelo" class="mono">mimo-v2.6-pro</td>
+          <td data-label="Cuándo lo uso">Lo dejé al cambiar del plan de Xiaomi al plan de OpenCode.</td></tr>
+        <tr><td data-label=""></td><td data-label="Modelo" class="mono">OpenCode (como agente)</td>
+          <td data-label="Cuándo lo uso">Fue mi agente anterior; lo reemplacé por Pi, aunque sigo usando su plan de modelos.</td></tr>
+        <tr><td data-label=""></td><td data-label="Modelo" class="mono">OpenWebUI</td>
+          <td data-label="Cuándo lo uso">La interfaz web para IA quedó afuera: el trabajo con modelos es en terminal.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 style="margin-top:1.6rem">Cómo está configurado</h3>
+    <p class="kicker" style="margin-bottom:.8rem">El ruteo real de esta sesión, no una lista de deseos.</p>
+    <div class="scroll-x" role="region" aria-label="Tabla, se puede desplazar horizontalmente" tabindex="0">
+    <table>
+      <caption>Claves de configuración de Gentle-Shell (Pi) que definen qué modelo contesta qué.</caption>
+      <thead><tr><th scope="col">Clave</th><th scope="col">Valor</th><th scope="col">Qué significa</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Clave" class="mono">PI_PROVIDER</td><td data-label="Valor" class="mono">opencode-go</td>
+          <td data-label="Qué significa">El plan pago de OpenCode Go, con su API key configurada en Gentle-Shell, es el proveedor por
+            el que pasan los modelos.</td></tr>
+        <tr><td data-label="Clave" class="mono">PI_MODEL</td><td data-label="Valor" class="mono">qwen3.8-flash</td>
+          <td data-label="Qué significa">El modelo de la sesión principal, o sea el orquestador: el que planifica, delega y cierra.</td></tr>
+        <tr><td data-label="Clave" class="mono">PI_REASONING_LEVEL</td><td data-label="Valor" class="mono">medium</td>
+          <td data-label="Qué significa">Razonamiento en nivel medio: alcanza para trabajo de ingeniería sin pagar el nivel alto en
+            todo.</td></tr>
+        <tr><td data-label="Clave" class="mono">reviewerModel</td><td data-label="Valor" class="mono">opencode-go/mimo-v2.6-flash</td>
+          <td data-label="Qué significa">El modelo con el que corren los lentes de la revisión automática, como corrida aparte de la
+            del agente.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:1rem">
+      Las claves de la tabla salen del entorno de la sesión y de los recibos de las revisiones, no de una
+      captura: el <span class="mono">profiles.json</span> de Gentle-Shell no se puede leer desde el agente
+      (lo bloquea el propio harness), así que el detalle fino de perfiles queda afuera de este documento a
+      propósito.
+    </p>
+  </section>
+
+  <section id="ciberseguridad" aria-labelledby="h-ciber">
+    <h2 id="h-ciber"><span class="sec-num" aria-hidden="true">04</span> Ciberseguridad</h2>
+    <p class="kicker">
+      No trabajo solo con IA: la base de seguridad es la que sostiene una web, una app de escritorio
+      o un servidor. Estos son los cursos completados y el título profesional.
+    </p>
+    <div class="print-only">
+      <ul>
+        <li>Ciberseguridad y Privacidad 101 · 202 · 303 — Hixec (marzo y mayo 2026)</li>
+        <li>Detección y Protección contra Malware — Hixec (mayo 2026)</li>
+        <li>Redes para Hacking Ético — Hixec (septiembre 2026)</li>
+        <li>Ingeniero en Informática — Instituto Profesional DuocUC, nota de titulación 5,6 (escala chilena de 1 a 7)</li>
+      </ul>
+      <p>Las constancias, con los datos personales redactados, están en la versión web de este documento.</p>
+    </div>
+    <div class="certs">
+      <figure>
+        <button type="button" class="cert-trigger" aria-haspopup="dialog"
+                aria-label="Ampliar el certificado: Ciberseguridad y Privacidad 101">
+          <img src="./assets/certificados/hixec-cyber-privacidad-101-redacted.png" width="1650" height="1275"
+               loading="lazy" decoding="async" draggable="false"
+               alt="Certificado Hixec: Ciberseguridad y Privacidad 101, completado el 5 de marzo de 2026. Número de certificado redactado.">
+        </button>
+        <figcaption><b>Ciberseguridad y Privacidad 101</b>Hixec · marzo 2026</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="cert-trigger" aria-haspopup="dialog"
+                aria-label="Ampliar el certificado: Ciberseguridad y Privacidad 202">
+          <img src="./assets/certificados/hixec-cyber-privacidad-202-redacted.png" width="1650" height="1275"
+               loading="lazy" decoding="async" draggable="false"
+               alt="Certificado Hixec: Ciberseguridad y Privacidad 202, completado el 5 de mayo de 2026. Número de certificado redactado.">
+        </button>
+        <figcaption><b>Ciberseguridad y Privacidad 202</b>Hixec · mayo 2026</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="cert-trigger" aria-haspopup="dialog"
+                aria-label="Ampliar el certificado: Ciberseguridad y Privacidad 303">
+          <img src="./assets/certificados/hixec-cyber-privacidad-303-redacted.png" width="1650" height="1275"
+               loading="lazy" decoding="async" draggable="false"
+               alt="Certificado Hixec: Ciberseguridad y Privacidad 303, completado el 10 de mayo de 2026. Número de certificado redactado.">
+        </button>
+        <figcaption><b>Ciberseguridad y Privacidad 303</b>Hixec · mayo 2026</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="cert-trigger" aria-haspopup="dialog"
+                aria-label="Ampliar el certificado: Detección y Protección contra Malware">
+          <img src="./assets/certificados/hixec-malware-deteccion-proteccion-redacted.png" width="1650" height="1275"
+               loading="lazy" decoding="async" draggable="false"
+               alt="Certificado Hixec: Detección y Protección contra Malware, completado el 20 de mayo de 2026. Número de certificado redactado.">
+        </button>
+        <figcaption><b>Detección y Protección contra Malware</b>Hixec · mayo 2026</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="cert-trigger" aria-haspopup="dialog"
+                aria-label="Ampliar el certificado: Redes para Hacking Ético">
+          <img src="./assets/certificados/hixec-redes-hacking-etico-redacted.png" width="1650" height="1275"
+               loading="lazy" decoding="async" draggable="false"
+               alt="Certificado Hixec: Redes para Hacking Ético, completado el 3 de septiembre de 2026. Número de certificado redactado.">
+        </button>
+        <figcaption><b>Redes para Hacking Ético</b>Hixec · septiembre 2026</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="cert-trigger" aria-haspopup="dialog"
+                aria-label="Ampliar el certificado de título: Ingeniero en Informática">
+          <img src="./assets/certificados/duocuc-titulo-ingenieria-informatica-redacted.png" width="1240" height="1755"
+               data-orientation="portrait"
+               loading="lazy" decoding="async" draggable="false"
+               alt="Certificado de título del Instituto Profesional DuocUC: Ingeniero en Informática, nota de titulación 5,6. RUT, número de registro y código QR redactados.">
+        </button>
+        <figcaption><b>Ingeniero en Informática</b>Instituto Profesional DuocUC · octubre 2026 · nota de titulación 5,6 (escala chilena de 1 a 7)</figcaption>
+      </figure>
+    </div>
+    <p class="note" style="margin-top:1.2rem">
+      <b>Descargas y capturas, con la verdad por delante:</b> un navegador que puede pintar una imagen
+      puede guardarla (código fuente, pestaña de red, arrastrarla) y <b>no existe forma de bloquear
+      capturas de pantalla desde HTML/JS</b>. Lo que hay acá es <b>fricción y atribución</b>, no
+      protección: imágenes no arrastrables, sin menú contextual en las figuras, marca de agua con el
+      dominio sobre la imagen dentro del visor y resolución limitada a 150 dpi, con los originales sin
+      redactar fuera del repo. El dato de verdad se sostiene: los identificadores personales (RUT,
+      número de registro, ID de certificado y QR de validación) están <b>redactados</b> en las imágenes
+      publicadas, y la constancia verificable se entrega por fuera del sitio.
+    </p>
+    <dialog id="visor" class="visor" role="dialog" aria-modal="true" aria-labelledby="visor-title">
+      <div class="visor-bar">
+        <p class="visor-title" id="visor-title">Visor de certificado</p>
+        <div class="visor-tools" role="group" aria-label="Controles del visor">
+          <button type="button" class="vbtn" data-zoom="out" aria-label="Alejar la imagen">-</button>
+          <span class="vzoom" id="visor-zoom" aria-live="polite">100 %</span>
+          <button type="button" class="vbtn" data-zoom="in" aria-label="Acercar la imagen">+</button>
+          <button type="button" class="vbtn" data-zoom="fit" aria-label="Ajustar la imagen a la pantalla">Ajustar</button>
+          <button type="button" class="vbtn" data-zoom="real" aria-label="Ver la imagen a tamaño real">Tamaño real</button>
+          <button type="button" class="vbtn" data-close aria-label="Cerrar el visor">Cerrar ×</button>
+        </div>
+      </div>
+      <div class="visor-stage" data-stage>
+        <p class="visor-mark">lagger-craft.github.io/portfolio</p>
+      </div>
+    </dialog>
+  </section>
+
+  <section id="experiencia" aria-labelledby="h-exp">
+    <h2 id="h-exp"><span class="sec-num" aria-hidden="true">05</span> Experiencia</h2>
+    <p class="kicker">Práctica profesional, desarrollo web y proyecto de título.</p>
+    <ul class="timeline">
+      <li>
+        <h3>Desarrollador Full Stack — Perímetros Mainterehue</h3>
+        <p class="when">Agosto – noviembre 2025 · plataforma de servicios web para usuarios locales</p>
+        <ul>
+          <li>Desarrollo integral de la aplicación web full stack con arquitectura <span class="mono">MERN</span>.</li>
+          <li>Despliegue en Vercel y corrección de errores posteriores a la práctica profesional.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Proyecto de título — Kachate</h3>
+        <p class="when">Diciembre 2025 · app móvil</p>
+        <ul>
+          <li>Escaneo y consulta de información de productos alimenticios para verificar ingredientes que
+            provocan alergias, con el objetivo de dar seguridad al momento de comprar y consumir.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Desarrollador Full Stack — Perímetros Mainterehue Ltda.</h3>
+        <p class="when">Desde marzo 2023 · primer semestre, con apoyo continuo</p>
+        <ul>
+          <li>Gestión de contenido y publicaciones, material gráfico, redacción publicitaria.</li>
+          <li>Atención de consultas de clientes y derivación de solicitudes de instalación.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section id="linux" aria-labelledby="h-linux">
+    <h2 id="h-linux"><span class="sec-num" aria-hidden="true">06</span> Linux: 4 años, con motivos</h2>
+    <p class="kicker">
+      Uso Linux a nivel usuario desde hace 4 años. El listado de distros importa menos que la razón de
+      cada cambio.
+    </p>
+    <div class="scroll-x" role="region" aria-label="Tabla, se puede desplazar horizontalmente" tabindex="0">
+    <table>
+      <caption>Distros que más tiempo usé: Arch Linux, CachyOS, Nobara, Fedora, Linux Mint, Ubuntu; también Void Linux y sabores inmutables como Bazzite.</caption>
+      <thead><tr><th scope="col">Distro</th><th scope="col">Qué me dejó</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Distro">Ubuntu · Fedora</td><td data-label="Qué me dejó">Las dejé por <b>telemetría</b>: preferí un sistema sin servicios de reporte.</td></tr>
+        <tr><td data-label="Distro">Linux Mint</td><td data-label="Qué me dejó">Lo dejé porque me resultaba <b>aburrido</b>: no había nada que aprender tocándolo.</td></tr>
+        <tr><td data-label="Distro">Nobara · Bazzite (inmutables)</td><td data-label="Qué me dejó">Las dejé por su <b>arquitectura no personalizable</b>: el sistema fixeado choca con cómo armo mi entorno.</td></tr>
+        <tr><td data-label="Distro">Void Linux</td><td data-label="Qué me dejó">Lo probé y me <b>encantó</b>: consumo bajo y un manejo de servicios con
+          runit/dinit muchísimo más liviano que systemd. Los stacks de servidor los adapté a runit con
+          puertas de montaje y de red, pero mi preferencia para self-hosting sigue siendo systemd.</td></tr>
+        <tr><td data-label="Distro">CachyOS</td><td data-label="Qué me dejó">Volví a ella porque el trabajo que hago pide <b>systemd completo</b>: los
+          stacks de self-hosting se sostienen con units y timers, y hay software cuyo soporte está atado a
+          systemd (entre él, juegos con anticheat). CachyOS me da eso sin salir del ecosistema Arch.</td></tr>
+        <tr><td data-label="Distro">Arch y derivadas</td><td data-label="Qué me dejó">Mi base: se construyen a mano y obligan a entender lo que hay abajo.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 style="margin-top:1.4rem">Wayland y los entornos</h3>
+    <p class="kicker" style="margin-bottom:.8rem">Uso Wayland preferentemente; el compositor es parte del trabajo, no un detalle.</p>
+    <ul>
+      <li><b>Hyprland</b> y <b>KDE Plasma 6</b> — los entornos del día a día; Ana está probada a diario sobre kwin_wayland (KDE Plasma 6) y soporta Hyprland.</li>
+      <li><b>Niri</b> y <b>Umbriel</b> — los que estoy probando ahora.</li>
+    </ul>
+  </section>
+
+  <section id="educacion" aria-labelledby="h-edu">
+    <h2 id="h-edu"><span class="sec-num" aria-hidden="true">07</span> Educación y certificaciones</h2>
+    <p class="kicker">Formación de grado, inglés y certificaciones institucionales.</p>
+    <ul class="timeline">
+      <li>
+        <h3>Instituto Profesional DuocUC — Santiago, RM</h3>
+        <p class="when">2022 – 2025 · Enseñanza Superior · completada</p>
+        <ul>
+          <li>Título de <b>Ingeniero en Informática</b> (nota de titulación 5,6 en la escala chilena de 1 a 7; certificado validable por QR).</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Certificaciones Duoc UC</h3>
+        <p class="when">Acreditaciones de especialidad</p>
+        <ul>
+          <li>Arquitectura de Software · Programación de Software · Análisis y Desarrollo de Modelo de Datos.</li>
+          <li>Gestión de Proyectos Informáticos · Análisis y Planificación de Requerimientos Informáticos.</li>
+          <li>Inteligencia de Negocios.</li>
+          <li>Inglés Intermedio Alto (certificación internacional).</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Ciberseguridad — Hixec</h3>
+        <p class="when">2026 · ver <a href="#ciberseguridad">sección de certificados</a></p>
+        <ul>
+          <li>Ciberseguridad y Privacidad 101 / 202 / 303, Detección y Protección contra Malware, Redes para Hacking Ético.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section id="habilidades" aria-labelledby="h-hab">
+    <h2 id="h-hab"><span class="sec-num" aria-hidden="true">08</span> Habilidades técnicas</h2>
+    <p class="kicker">Lo que uso de verdad, con su nivel honesto.</p>
+    <div class="skills">
+      <div class="skill"><h3>Full Stack</h3><p>MongoDB · Express.js · React · Node.js (arquitectura MERN), despliegue en Vercel.</p></div>
+      <div class="skill"><h3>Lenguajes</h3><p>JavaScript (intermedio) · Python (intermedio) · SQL (básico) · Dart/Flutter.</p></div>
+      <div class="skill"><h3>Linux &amp; Shell</h3><p>Arch y derivadas. Uso <b>Wayland</b> preferentemente: Hyprland y KDE Plasma 6 como entornos del día, <b>Niri</b> y <b>Umbriel</b> que estoy probando ahora. systemd vs runit/dinit, scripting, Docker.</p></div>
+      <div class="skill"><h3>Self-hosting</h3><p>Docker Compose sobre <b>systemd preferiblemente</b> (units y timers para levantar y respaldar), Immich, PostgreSQL, redes entre stacks, Tailscale, y runit cuando el host es Void Linux.</p></div>
+      <div class="skill"><h3>IA aplicada</h3><p>Trabajo con IA <b>solo desde la terminal</b>: <span class="mono">Gentle-Shell</span> sobre <span class="mono">Pi</span>, con la configuración gentleman programming y la API key del plan <span class="mono">OpenCode Go</span> como proveedor de los modelos (<a href="#ia">reparto por rol, abajo</a>). Modelos locales con Ollama y pipelines en Python.</p></div>
+      <div class="skill"><h3>Ciberseguridad</h3><p>Privacidad y endurecimiento de endpoints, detección de malware, redes para hacking ético.</p></div>
+    </div>
+  </section>
+
+  <section id="contacto" aria-labelledby="h-contacto">
+    <h2 id="h-contacto"><span class="sec-num" aria-hidden="true">09</span> Contacto</h2>
+    <p class="kicker">Santiago, Chile.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:franciscoarriagada.css@gmail.com">franciscoarriagada.css@gmail.com</a>
+      <a class="btn" href="https://github.com/Lagger-craft">github.com/Lagger-craft</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Hecho a mano: HTML + CSS en un archivo, sin frameworks, sin CDN y sin analítica.
+      Tipografías auto-hospedadas: Iosevka (OFL-1.1) y Hack Nerd Font Mono (MIT, con ascendencia Bitstream Vera).
+      <a href="https://github.com/Lagger-craft/portfolio">Código del sitio</a>.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var doc = document;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* S14 — revelado al entrar en viewport. .reveal se muestra por defecto: solo queda oculto
+     cuando este script ya agregó la clase de control (html.js) y el observer está corriendo. */
+  if (!reduce && "IntersectionObserver" in window) {
+    var targets = [].slice.call(doc.querySelectorAll(
+      "main section > h2, .grid > *, .skills > *, .certs > *, .note, table, .timeline"));
+    if (targets.length) {
+      var seen = new Map();
+      targets.forEach(function (el) {
+        var n = seen.has(el.parentNode) ? seen.get(el.parentNode) : 0;
+        seen.set(el.parentNode, n + 1);
+        el.style.setProperty("--reveal-delay", String(n % 4));
+        el.classList.add("reveal");
+      });
+      var fired = false;
+      var io = new IntersectionObserver(function (entries) {
+        fired = true;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -5% 0px" });
+      targets.forEach(function (el) { io.observe(el); });
+      doc.documentElement.classList.add("js");
+      /* Seguro anti-ocultamiento: si el observer no dispara, nada queda invisible. */
+      window.setTimeout(function () {
+        targets.forEach(function (el) {
+          var box = el.getBoundingClientRect();
+          if (!fired || (box.top < window.innerHeight && box.bottom > 0)) {
+            el.classList.add("is-in");
+          }
+        });
+      }, 1500);
+    }
+  }
+
+  /* S16 — fricción: menú contextual bloqueado solo en las figuras y en el visor,
+     nunca en el resto del documento. draggable="false" y user-select:none van en HTML/CSS. */
+  [].forEach.call(doc.querySelectorAll("figure"), function (fig) {
+    fig.addEventListener("contextmenu", function (event) { event.preventDefault(); });
+  });
+
+  /* S15 — visor de certificados. La imagen del visor se clona desde la tarjeta, así que el
+     HTML estático sigue teniendo exactamente 6 imágenes. */
+  var dlg = doc.getElementById("visor");
+  if (!dlg) return;
+  var stage = dlg.querySelector("[data-stage]");
+  var titleEl = doc.getElementById("visor-title");
+  var zoomEl = doc.getElementById("visor-zoom");
+  var triggers = [].slice.call(doc.querySelectorAll(".cert-trigger"));
+  var lastTrigger = null;
+  var img = null;
+  var scale = 1;
+  var panX = 0;
+  var panY = 0;
+  var touched = false;
+  var dragging = false;
+  var startX = 0, startY = 0, baseX = 0, baseY = 0;
+  var MIN = 0.2, MAX = 6;
+
+  dlg.addEventListener("contextmenu", function (event) { event.preventDefault(); });
+
+  function apply() {
+    if (!img) return;
+    var w = img.offsetWidth * scale;
+    var h = img.offsetHeight * scale;
+    var x = (stage.clientWidth - w) / 2 + panX;
+    var y = (stage.clientHeight - h) / 2 + panY;
+    img.style.transform = "translate(" + x + "px," + y + "px) scale(" + scale + ")";
+    zoomEl.textContent = Math.round(scale * 100) + " %";
+  }
+
+  function clampPan() {
+    var maxX = Math.max(0, (img.offsetWidth * scale - stage.clientWidth) / 2);
+    var maxY = Math.max(0, (img.offsetHeight * scale - stage.clientHeight) / 2);
+    panX = Math.min(maxX, Math.max(-maxX, panX));
+    panY = Math.min(maxY, Math.max(-maxY, panY));
+  }
+
+  function setScale(next) {
+    scale = Math.min(MAX, Math.max(MIN, next));
+    clampPan();
+    apply();
+  }
+
+  function fit() {
+    if (!img) return;
+    var iw = img.naturalWidth || img.width;
+    var ih = img.naturalHeight || img.height;
+    if (!iw || !ih || !stage.clientWidth || !stage.clientHeight) return;
+    scale = Math.min(MAX, Math.max(MIN, Math.min(stage.clientWidth / iw, stage.clientHeight / ih)));
+    panX = 0;
+    panY = 0;
+    apply();
+  }
+
+  function realSize() {
+    scale = 1;
+    panX = 0;
+    panY = 0;
+    clampPan();
+    apply();
+  }
+
+  function cleanup() {
+    doc.body.classList.remove("viewer-open");
+    if (img && img.parentNode) img.parentNode.removeChild(img);
+    img = null;
+    dragging = false;
+    if (lastTrigger) {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
+  }
+
+  function closeViewer() {
+    if (typeof dlg.close === "function") {
+      if (dlg.open) dlg.close();
+    } else {
+      dlg.removeAttribute("open");
+      cleanup();
+    }
+  }
+
+  function openViewer(trigger) {
+    var fig = trigger.closest("figure");
+    var source = fig ? fig.querySelector("img") : null;
+    if (!source) return;
+    if (img && img.parentNode) img.parentNode.removeChild(img);
+    img = source.cloneNode(false);
+    img.removeAttribute("loading");
+    img.setAttribute("draggable", "false");
+    touched = false;
+    stage.appendChild(img);
+    img.addEventListener("load", function () { if (!touched) fit(); });
+    var caption = fig.querySelector("figcaption b");
+    titleEl.textContent = caption ? caption.textContent : "Certificado";
+    lastTrigger = trigger;
+    doc.body.classList.add("viewer-open");
+    if (typeof dlg.showModal === "function") {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute("open", "");
+    }
+    fit();
+    var closeBtn = dlg.querySelector("[data-close]");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function focusables() {
+    return [].slice.call(dlg.querySelectorAll("button, [href], input, select, textarea, [tabindex]"))
+      .filter(function (el) { return el.offsetWidth || el.offsetHeight; });
+  }
+
+  function trapFocus(event) {
+    var list = focusables();
+    if (!list.length) { event.preventDefault(); return; }
+    var first = list[0];
+    var last = list[list.length - 1];
+    var active = doc.activeElement;
+    if (event.shiftKey && (active === first || !dlg.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !dlg.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  dlg.addEventListener("close", cleanup);
+
+  dlg.addEventListener("keydown", function (event) {
+    var key = event.key;
+    if (key === "Escape") {
+      /* El cierre con Escape es explícito acá: cierra y limpia vía el evento `close`.
+         preventDefault evita un doble cierre si el navegador también lo maneja. */
+      event.preventDefault();
+      closeViewer();
+      return;
+    }
+    if (key === "Tab") { trapFocus(event); return; }
+    if (key === "+" || key === "=") {
+      event.preventDefault(); touched = true; setScale(scale * 1.25); return;
+    }
+    if (key === "-" || key === "_") {
+      event.preventDefault(); touched = true; setScale(scale / 1.25); return;
+    }
+    if (key === "0") {
+      event.preventDefault(); touched = true; fit(); return;
+    }
+  });
+
+  dlg.addEventListener("click", function (event) {
+    var target = event.target.closest ? event.target.closest("[data-zoom],[data-close]") : null;
+    if (!target || !dlg.contains(target)) return;
+    if (target.hasAttribute("data-close")) { closeViewer(); return; }
+    var mode = target.getAttribute("data-zoom");
+    touched = true;
+    if (mode === "in") setScale(scale * 1.25);
+    else if (mode === "out") setScale(scale / 1.25);
+    else if (mode === "fit") fit();
+    else if (mode === "real") realSize();
+  });
+
+  stage.addEventListener("wheel", function (event) {
+    if (!img) return;
+    event.preventDefault();
+    touched = true;
+    setScale(scale * (event.deltaY < 0 ? 1.12 : 1 / 1.12));
+  }, { passive: false });
+
+  stage.addEventListener("pointerdown", function (event) {
+    if (!img || event.button !== 0) return;
+    dragging = true;
+    startX = event.clientX;
+    startY = event.clientY;
+    baseX = panX;
+    baseY = panY;
+    touched = true;
+    if (stage.setPointerCapture) stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointermove", function (event) {
+    if (!dragging) return;
+    panX = baseX + (event.clientX - startX);
+    panY = baseY + (event.clientY - startY);
+    clampPan();
+    apply();
+  });
+  ["pointerup", "pointercancel"].forEach(function (type) {
+    stage.addEventListener(type, function () { dragging = false; });
+  });
+  window.addEventListener("resize", function () { if (img) { clampPan(); apply(); } });
+
+  /* Regiones de tabla: el numero y el total reales salen del documento, no de una etiqueta
+     hardcodeada; si alguien agrega o quita una tabla, las aria-label siguen siendo ciertas. */
+  var tablas = [].slice.call(doc.querySelectorAll(".scroll-x"));
+  if (tablas.length > 1) {
+    tablas.forEach(function (region, i) {
+      region.setAttribute("aria-label",
+        "Tabla " + (i + 1) + " de " + tablas.length + ", se puede desplazar horizontalmente");
+    });
+  }
+
+  triggers.forEach(function (trigger) {
+    trigger.addEventListener("click", function () { openViewer(trigger); });
+  });
+})();
+</script>
+</body>
+</html>

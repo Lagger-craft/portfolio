@@ -1,0 +1,33 @@
+# Fuentes auto-hospedadas
+
+Los cuatro `.woff2` de este directorio se sirven desde el propio sitio (sin CDN, sin Google Fonts).
+
+| Familia | Archivo | Fuente original | Licencia |
+| --- | --- | --- | --- |
+| Iosevka | `iosevka-latin-400.woff2`, `iosevka-latin-700.woff2` | Iosevka de Belleve Chien (`rsms/iosevka`), empaquetada por Fontsource (`@fontsource/iosevka@5.3.0`) | SIL Open Font License 1.1 |
+| Hack Nerd Font Mono | `hack-nerd-mono-400.woff2`, `hack-nerd-mono-700.woff2` | Hack de Source Foundry (`source-foundry/Hack`), parcheada por Nerd Fonts (`ryanoasis/nerd-fonts` v3.5.1) | MIT (autores de Source Foundry), con el ascendente Bitstream Vera Sans Mono bajo la Bitstream Vera License; el parche de Nerd Fonts es MIT |
+
+## Cómo se generaron
+
+Subconfig de glifos, para que el payload sea chiquito en vez de 1 MB por peso:
+
+```sh
+cd portfolio
+npm i subset-font@2.10.0
+node verify/build_fonts.js
+```
+
+El script (`verify/build_fonts.js`) descarga las fuentes completas a `.fontsrc/` (esa carpeta está
+ignorada, no forma parte del repo), recorta al charset que usa `index.html` más latín, puntuación,
+monedas, flechas, símbolos geométricos y los separadores de powerline (U+E0B0–U+E0D5), y escribe los
+`.woff2` acá. Resultado medido: 612 KB → 361 KB en total (Iosevka 400/700 ≈ 129 KB c/u, Hack Mono
+400/700 ≈ 51 KB c/u).
+
+Si agregás texto con caracteres que no estén en el subset (por ejemplo emoji o cirílico), regenerá los
+`.woff2` antes de publicar: el navegador muestra el fallback del sistema para el glifo faltante, así
+que no se rompe nada, pero se ve otra fuente.
+
+Los términos de la OFL piden que no se venda la fuente por sí sola y que las versiones modificadas
+(como este subset) no usen los nombres reservados: por eso los archivos se llaman
+`iosevka-latin-*` / `hack-nerd-mono-*` y el CSS los declara como `"Iosevka"` y
+`"Hack Nerd Font Mono"` con fallbacks del sistema.
