@@ -9,8 +9,12 @@
 <!--
   Sitio estático de curriculum. Sin dependencias externas: CSS inline, fuentes auto-hospedadas en
   assets/fonts (Iosevka bajo OFL-1.1 y Hack Nerd Font Mono bajo MIT) y cero scripts obligatorios:
-  sin JS la página queda completa y el visor de certificados no se muestra. Las imágenes de
-  certificados publicadas son las versiones redactadas de assets/certificados/*-redacted.png
+  sin JS la página queda completa y el visor de certificados no se muestra. Las constancias Hixec
+  se publican completas (assets/certificados/hixec-*.png): exponen nombre, curso, fecha, firma, el
+  código de validación HID y su QR de verificación, que decodifica al endpoint público del emisor con
+  el mismo uid. No exponen RUT. Del certificado de título se publica una versión
+  redactada (assets/certificados/duocuc-titulo-ingenieria-informatica-redacted.png) con el RUT, el
+  número de registro y el QR cubiertos, y el ID de certificado visible para poder validarlo
   (ver odd/tasks/portfolio-web.md, S6).
 -->
 <style>
@@ -499,53 +503,53 @@
         <li>Ciberseguridad y Privacidad 101 · 202 · 303 — Hixec (marzo y mayo 2026)</li>
         <li>Detección y Protección contra Malware — Hixec (mayo 2026)</li>
         <li>Redes para Hacking Ético — Hixec (septiembre 2026)</li>
-        <li>Ingeniero en Informática — Instituto Profesional DuocUC, nota de titulación 5,6 (escala chilena de 1 a 7)</li>
+        <li>Ingeniero en Informática — Instituto Profesional DuocUC</li>
       </ul>
-      <p>Las constancias, con los datos personales redactados, están en la versión web de este documento.</p>
+      <p>Las constancias están en la versión web de este documento; del certificado de título se publica el ID de validación, con el RUT y el QR cubiertos.</p>
     </div>
     <div class="certs">
       <figure>
         <button type="button" class="cert-trigger" aria-haspopup="dialog"
                 aria-label="Ampliar el certificado: Ciberseguridad y Privacidad 101">
-          <img src="./assets/certificados/hixec-cyber-privacidad-101-redacted.png" width="1650" height="1275"
+          <img src="./assets/certificados/hixec-cyber-privacidad-101.png" width="1650" height="1275"
                loading="lazy" decoding="async" draggable="false"
-               alt="Certificado Hixec: Ciberseguridad y Privacidad 101, completado el 5 de marzo de 2026. Número de certificado redactado.">
+               alt="Certificado Hixec: Ciberseguridad y Privacidad 101, completado el 5 de marzo de 2026. Incluye su código de validación HID.">
         </button>
         <figcaption><b>Ciberseguridad y Privacidad 101</b>Hixec · marzo 2026</figcaption>
       </figure>
       <figure>
         <button type="button" class="cert-trigger" aria-haspopup="dialog"
                 aria-label="Ampliar el certificado: Ciberseguridad y Privacidad 202">
-          <img src="./assets/certificados/hixec-cyber-privacidad-202-redacted.png" width="1650" height="1275"
+          <img src="./assets/certificados/hixec-cyber-privacidad-202.png" width="1650" height="1275"
                loading="lazy" decoding="async" draggable="false"
-               alt="Certificado Hixec: Ciberseguridad y Privacidad 202, completado el 5 de mayo de 2026. Número de certificado redactado.">
+               alt="Certificado Hixec: Ciberseguridad y Privacidad 202, completado el 5 de mayo de 2026. Incluye su código de validación HID.">
         </button>
         <figcaption><b>Ciberseguridad y Privacidad 202</b>Hixec · mayo 2026</figcaption>
       </figure>
       <figure>
         <button type="button" class="cert-trigger" aria-haspopup="dialog"
                 aria-label="Ampliar el certificado: Ciberseguridad y Privacidad 303">
-          <img src="./assets/certificados/hixec-cyber-privacidad-303-redacted.png" width="1650" height="1275"
+          <img src="./assets/certificados/hixec-cyber-privacidad-303.png" width="1650" height="1275"
                loading="lazy" decoding="async" draggable="false"
-               alt="Certificado Hixec: Ciberseguridad y Privacidad 303, completado el 10 de mayo de 2026. Número de certificado redactado.">
+               alt="Certificado Hixec: Ciberseguridad y Privacidad 303, completado el 10 de mayo de 2026. Incluye su código de validación HID.">
         </button>
         <figcaption><b>Ciberseguridad y Privacidad 303</b>Hixec · mayo 2026</figcaption>
       </figure>
       <figure>
         <button type="button" class="cert-trigger" aria-haspopup="dialog"
                 aria-label="Ampliar el certificado: Detección y Protección contra Malware">
-          <img src="./assets/certificados/hixec-malware-deteccion-proteccion-redacted.png" width="1650" height="1275"
+          <img src="./assets/certificados/hixec-malware-deteccion-proteccion.png" width="1650" height="1275"
                loading="lazy" decoding="async" draggable="false"
-               alt="Certificado Hixec: Detección y Protección contra Malware, completado el 20 de mayo de 2026. Número de certificado redactado.">
+               alt="Certificado Hixec: Detección y Protección contra Malware, completado el 20 de mayo de 2026. Incluye su código de validación HID.">
         </button>
         <figcaption><b>Detección y Protección contra Malware</b>Hixec · mayo 2026</figcaption>
       </figure>
       <figure>
         <button type="button" class="cert-trigger" aria-haspopup="dialog"
                 aria-label="Ampliar el certificado: Redes para Hacking Ético">
-          <img src="./assets/certificados/hixec-redes-hacking-etico-redacted.png" width="1650" height="1275"
+          <img src="./assets/certificados/hixec-redes-hacking-etico.png" width="1650" height="1275"
                loading="lazy" decoding="async" draggable="false"
-               alt="Certificado Hixec: Redes para Hacking Ético, completado el 3 de septiembre de 2026. Número de certificado redactado.">
+               alt="Certificado Hixec: Redes para Hacking Ético, completado el 3 de septiembre de 2026. Incluye su código de validación HID.">
         </button>
         <figcaption><b>Redes para Hacking Ético</b>Hixec · septiembre 2026</figcaption>
       </figure>
@@ -555,14 +559,16 @@
           <img src="./assets/certificados/duocuc-titulo-ingenieria-informatica-redacted.png" width="1240" height="1755"
                data-orientation="portrait"
                loading="lazy" decoding="async" draggable="false"
-               alt="Certificado de título del Instituto Profesional DuocUC: Ingeniero en Informática, nota de titulación 5,6. RUT, número de registro y código QR redactados.">
+               alt="Certificado de título del Instituto Profesional DuocUC: Ingeniero en Informática. RUT, número de registro y código QR redactados; el ID de certificado queda visible para validarlo.">
         </button>
-        <figcaption><b>Ingeniero en Informática</b>Instituto Profesional DuocUC · octubre 2026 · nota de titulación 5,6 (escala chilena de 1 a 7)</figcaption>
+        <figcaption><b>Ingeniero en Informática</b>Instituto Profesional DuocUC · octubre 2026</figcaption>
       </figure>
     </div>
     <p class="note" style="margin-top:1.2rem">
-      Las constancias se publican como imágenes de referencia, con los datos personales y los códigos de
-      validación cubiertos. <b>Si se requieren los archivos originales, se adjuntan junto con el CV</b>
+      Los certificados Hixec se publican completos, con su código de validación HID a la vista. Del
+      certificado de título se cubren el RUT, el número de registro y el QR, y queda visible el ID de
+      certificado, que es el código que acepta la validación pública de Duoc UC.
+      <b>Si se requieren los archivos originales, se adjuntan junto con el CV</b>
       para su verificación.
     </p>
     <dialog id="visor" class="visor" role="dialog" aria-modal="true" aria-labelledby="visor-title">
@@ -651,7 +657,7 @@
         <h3>Instituto Profesional DuocUC — Santiago, RM</h3>
         <p class="when">2022 – 2025 · Enseñanza Superior · completada</p>
         <ul>
-          <li>Título de <b>Ingeniero en Informática</b> (nota de titulación 5,6 en la escala chilena de 1 a 7; certificado validable por QR).</li>
+          <li>Título de <b>Ingeniero en Informática</b> (certificado validable con el ID público en el sitio de Duoc UC).</li>
         </ul>
       </li>
       <li>

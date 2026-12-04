@@ -39,20 +39,36 @@ aparecen con su estado actual, según el texto exacto del usuario:
 
 S5 (certificados). Mostrar los certificados que viven en
 `<vault privado>/certificados` para comunicar conocimiento
-básico de ciberseguridad, además del título profesional. Datos leídos de los PDF (los números de
-registro / ID de certificado se omiten de este documento porque el repo es público; viven solo en
-el vault):
+básico de ciberseguridad, además del título profesional. Datos leídos de los PDF (el número de
+registro se omite de este documento y ningún valor de identificación se copia acá: viven solo en
+el vault; el ID de certificado del título se muestra en la imagen publicada, ver S6):
 - DuocUC — Certificado de Título, título de Ingeniero en Informática, Nota de Titulación 5,6,
-  emitido en Santiago de Chile el 2026-10-03, validable por QR en el sitio de Duoc.
+  emitido en Santiago de Chile el 2026-10-03, validable por QR y por el ID de certificado en el
+  sitio de Duoc.
 - Hixec — Ciberseguridad y Privacidad 101 (2026-03-05), 202 (2026-05-05), 303 (2026-05-10).
 - Hixec — Detección y Protección contra Malware (2026-05-20).
 - Hixec — Redes para Hacking Ético (2026-09-03).
 
-S6 (privacidad de los assets). Ningún asset publicado puede llevar identificadores que
-permitan reconstruir el RUT completo o validar el certificado sin consentimiento: el RUT
-verificado por módulo 11 hace que el número de documento + dígito verificador no puedan quedar
-visibles. Los PNG publicados se generan de una versión redactada (RUT, número de registro,
-ID de certificado y QR cubiertos); el PDF original queda solo en el vault privado.
+S6 (privacidad de los assets). Política por documento, redefinida por el usuario al pedir sacar la
+censura de los certificados (ver L33). Ningún asset publicado puede llevar identificadores que
+permitan reconstruir el RUT completo o levantar el registro oficial sin que el usuario lo decida:
+el RUT verificado por módulo 11 hace que el número de documento + dígito verificador no puedan
+quedar visibles, tampoco el número de registro del título, tampoco un QR decodificable. Dentro de
+eso, la señal de originalidad se recupera mostrando los códigos de validación que no exponen RUT:
+- Hixec (5 constancias): se publican como **originales, sin cajas**. Sus PDF no tienen RUT: el único
+  token sensible es el HID (uid de 25 caracteres en la línea de la firma). Cada constancia trae además
+  su **QR de verificación**, cuyo payload es ese mismo uid (`https://hixec.com/verificar-certificado/
+  <uid>`, decodificado con `zbarimg`): habilitar esa validación era el objetivo del cambio, así que el
+  QR de Hixec no es una fuga. La afirmación anterior de S6 ("no tienen RUT ni QR") era falsa y quedó
+  corregida acá; se sostuvo solo porque se había buscado el QR leyendo texto con `pdftotext`, que no
+  ve imágenes. Publicada la imagen original, el archivo ya no se llama `*-redacted.png`.
+- DuocUC (título): se publica la versión redactada con RUT, número de registro y QR cubiertos, y con
+  el **ID de certificado visible**, que es el código que acepta la validación pública de Duoc UC. Su
+  original (con RUT y QR) y su PDF quedan solo en `../certificados-src/` y en el vault privado.
+- `verify/site_check.py` mide cuatro cosas región por región: caja cubierta = uniforme en lo
+  publicado y variado en el original; código de validación visible = idéntico al original
+  (`diff = 0 %`); Hixec = identidad de píxeles con el original. La caja del QR se mide unos píxeles
+  por dentro, así una caja corrida falla en vez de pasar.
 
 S7 (web como curriculum). El sitio es una sola página estática servida por GitHub Pages,
 autocontenida: sin CDNs, sin fuentes remotas, sin analítica. Debe presentar: presentación,
@@ -192,6 +208,13 @@ se reemplaza por "(entre él, entretenimiento interactivo que exige validación 
 menciona el uso real sin nombrar videojuegos ni juegos, y sigue siendo técnicamente cierto (anti-cheat
 de kernel, que es lo que ata ese soporte a systemd). Aplica al sitio y al README de perfil.
 
+S23 (sin nota de promedio ni honores). Texto exacto del usuario: "Tambien vi que pusiste la nota de
+mi promedio y que fui recibido con honores, esa frase no hace falta colocarlo." → del sitio se saca
+toda mención a la nota de titulación 5,6 y a su escala (la lista de impresión, el `alt` y el
+`figcaption` del título, y la línea de Educación). No existía ni existió ninguna frase de "honores",
+mención o distinción: `git log --all -S honor` no devuelve nada, así que no había que sacarla. El
+valor 5,6 sigue apareciendo solo dentro de la imagen del certificado, que es el documento original.
+
 ## Tasks
 
 - T1 — Reescribir `README.md` del repo de perfil según S1, S2, S3, S4, S5, S9, y enlazar al
@@ -199,8 +222,9 @@ de kernel, que es lo que ata ese soporte a systemd). Aplica al sitio y al README
   rama del repo de perfil.
 - T2 — Sitio: `index.html` + `assets/` en `<repo del portafolio>`, según
   S4-S10. Spec: este documento, T2, S4-S10.
-- T3 — Assets de certificados redactados (S5, S6). Hecho por el padre; están en
-  `portfolio/assets/certificados/*.png` (cada certificado tiene su par `*-redacted.png`).
+- T3 — Assets de certificados (S5, S6). Hecho por el padre; están en
+  `portfolio/assets/certificados/`: los 5 Hixec como originales (`hixec-*.png`) y el título
+  redactado con el ID visible (`duocuc-titulo-ingenieria-informatica-redacted.png`).
 - T4 — `README.md` del repo portfolio con instrucciones de publicación en Pages, la regla de
   reemplazo de capturas en `assets/projects/` y la nota de que las imágenes publicadas son las
   redactadas.
@@ -408,3 +432,80 @@ textual** de S3, de L1 y de L18 en ese punto: la frase del usuario seguía dicie
 para probar y jugar a un juego que exige systemd, y ese sentido se conserva. Las menciones genéricas a
 "juegos"/"videojuegos" que son parte del propio pedido (S13, S22) se dejan como están porque describen la
 instrucción, no el producto.
+
+L33 — Sacar censura de los certificados. Texto exacto del usuario: "amigo  puedes quitar la censura de los certificados que consegui por Hixec ya que eso es para validar que realmente sea original. Tambien me gustaria que investigaras si en verdad hace falta censurar tanto el titulo, ya que eso tambien valida mi conocimiento y que termine la universidad." y, al ver el sitio, "Tambien vi que pusiste la nota de mi promedio y que fui recibido con honores, esa frase no hace falta colocarlo."
+Investigación previa al cambio: lo que las cajas tapaban eran solo las llaves de búsqueda (número de
+registro, RUT, QR e ID), no el mérito; en la imagen del título se leen igual el título, la nota, la
+sede, la fecha y las firmas. Los cinco PDF Hixec no tienen RUT ni QR: el único token sensible es el
+HID, y es justamente el código de validación. Decisiones del usuario, una por pregunta: (1) publicar
+los 5 Hixec como originales, (2) del título destapar **solo** el ID de certificado, dejando RUT,
+registro y QR cubiertos, (3) el prefijo `HXC-####` de los nombres de PDF es un código público de
+curso, no una fuga, así que `verify/site_check.py` los conserva. Implementación: los 5 PNG Hixec se
+copiaron de `../certificados-src/` sin cambios (diff de píxeles 0,0 %); el PNG del título se
+reconstruyó restaurando del original solo la caja del ID (región 138x54+243+1293), con lo que el
+resto del redactado quedó intacto: 2,9 % de píxeles distintos del original (antes 3,2 %), y la región
+del ID hoy es idéntica al original (diff 0,0 %, 228 colores) mientras registro, RUT y QR siguen
+uniformes (uniq=1). S5 y S6 se reescribieron con la política por documento y S23 registra la salida
+de la nota de promedio; sobre "recibido con honores", no había nada que sacar: `git log --all -S
+honor` no devuelve ninguna ocurrencia en todo el historial del repo. El chequeo determinista ahora
+exige además que el código de validación esté visible y que la caja del QR se mida por dentro.
+Verificado con `GENTLE_CERT_SRC=<vault>/certificados python3 verify/site_check.py` →
+`RESULTADO: todo verde`; en su versión sin origen (CI) las mediciones de caja pasan a `SKIP`.
+
+L34 — El verifier independiente (`gentle-ai-verify`, tarea `mx984vkm-1-ayt6`) devolvió S5, S6, S23 y
+T3 como `met`, y encontró un invariante roto por este mismo cambio: el README seguía afirmando que
+"el repo tampoco contiene los originales: solo los 6 `-redacted.png`", cierto en `HEAD` pero falso con
+los 5 Hixec ya sin redactar. Se corrigió esa nota de mantenimiento. El verifier también propuso fijar
+las invariantes nuevas dentro del checker determinista, y se agregaron a `verify/site_check.py`: S23
+prohíbe en `index.html` y `README.md` las frases "nota de titulación", "escala chilena", "promedio",
+"honores", "mención" y "distinción" (se prohíben las frases, no el número: escribir 5,6 en un archivo
+público sería otra forma de publicarlo); S6 exige los 5 nombres Hixec sin sufijo, que el único
+`-redacted.png` del repo sea el del título, y que el README no vuelva a afirmar que los 6 están
+redactados. Prueba de la regla nueva: con "recibido con honores" reintroducido en un `figcaption` el
+checker da `FAIL S23 el sitio sin nota de promedio ni honores — ['honores']` y sale 1; revertido, sale
+`RESULTADO: todo verde` con 84 `ok` (75 `ok` + 1 `SKIP` sin el origen). Advisory del verifier: el PDF
+de Malware produce un falso positivo de patrón RUT dentro del propio uid (un tramo final con forma
+de `NNNNNNN-K`); los 5
+PDF Hixec tienen exactamente un token uid y ningún RUT real, así que la afirmación del README se
+sostiene. Revisión nativa: la captura del candidato completo quedó `blocked` por timeout del relay
+(lineage `review-ef1ad6181eb999d9`, reviewer `opencode-go/mimo-v2.6-flash`, 944422 ms contra un límite
+de 944420 ms sobre un prompt materializado de 51752 bytes, `mutation_performed: false`); STATUS
+reofreció el mismo grupo de 3 lentes y, decidida por el usuario la reducción del candidato, el trabajo
+se entrega en dos commit revisables por separado y la revisión se corre sobre cada rango commiteado.
+
+L35 — Cierre de la revisión nativa de este cambio, por decisión explícita del usuario ("Cerrar sin
+revisión nativa"). Intentos y evidencia, en orden: candidato del working tree `review-ef1ad6181eb999d9`
+(tier high, 3 lentes, prompt materializado de 51752 bytes) y candidato commiteado
+`review-ea3db450fc11adb6` (2 lentes, 56356 bytes): ambos `blocked` con `pi-host-relay-timeout`, el
+reviewer `opencode-go/mimo-v2.6-flash` tardando 944422 ms y 948373 ms contra límites de 944420 ms y
+948371 ms, `mutation_performed: false`, cero capturas admitidas y ninguna autoridad quemada. Lo que
+se intentó reducir no se redujo: la lineage nueva congeló las mismas 15 rutas y 307 líneas del cambio
+completo, así que el cuello es la latencia del modelo del reviewer contra el límite del relay
+(configurable con `GENTLE_PI_REVIEW_RELAY_PI_TIMEOUT_MS`, techo 7200000 ms, solo al reiniciar pi), no
+el tamaño del candidato. Fuera del alcance del slice también quedó una corrección mía que el propio
+barrendero agarró: L34 citaba un tramo del uid con forma de RUT y `verify/site_check.py` respondió
+`FAIL S3 posible fuga en odd/tasks/portfolio-web.md:463`; se reemplazó por la forma `NNNNNNN-K` sin el
+literal. Queda registrado con `nativeReviewOutcome: unavailable` y `outcome_source: explicit` para el
+rango `0c126ac..HEAD` (escalada al item 1). Las dos lineages quedan abiertas en `reviewing` sin
+autoridad quemada; soltarlas requiere el comando de release que nombre el provider, y no es un paso
+pendiente que el padre vaya a reintentar por su cuenta. La verificación del riesgo quedó a cargo del
+propio checker determinista y del verifier independiente de L34; las reglas que se agregaron
+después de ese veredicto están probadas con la reintroducción fallada de "recibido con honores"
+(`FAIL S23 ... — ['honores']`, exit 1) y su revertido en verde, no con un segundo verifier.
+
+L36 — Revisión manual del usuario con un server de Python sobre el sitio, y corrección de una aserción
+mía que él destapó. Texto exacto: "Hice la revision manual con server de python para ver la web y se ve
+fantastico funciona sin problemas, las imagenes no perdieron calidad y esta el codigo QR que
+corresponde." Tenía razón en lo que yo había afirmado mal: S6 y el README decían que las constancias
+Hixec "no llevan RUT ni QR", y eso era falso. El QR existe en las 5, y `zbarimg` lo decodifica a
+`https://hixec.com/verificar-certificado/<uid>`, siendo `<uid>` exactamente el HID que ya se publicaba
+como texto. Yo había buscado el QR con `pdftotext -bbox`, que solo ve texto, y reporté "sin QR" en S6,
+en el README y en el mensaje del commit `169553c`. Consecuencia real: no hay fuga nueva ni hay que
+revertir nada (el payload no agrega RUT, nombre ni datos de contacto, y validar el certificado era el
+objetivo pedido), pero el destape es más fuerte de lo que escribí: cualquier persona puede escanear el
+QR en vez de copiar el código. Correcciones: S6 y el README reescritos con el hecho verificado, el
+comentario de `index.html` idem, y `verify/site_check.py` decodifica QR además de medir cajas: cero
+símbolos del título publicado y exactamente uno por Hixec apuntando al endpoint del emisor; sin
+`zbarimg` en el `PATH` el chequeo se declara `SKIP`. Control que prueba que la regla no es decorativa:
+el mismo decodificador sobre el original privado del título devuelve un símbolo, así que publicar ese
+original fallaría el checker en vez de pasar.

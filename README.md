@@ -10,7 +10,7 @@ tal cual desde la rama `main` con GitHub Pages.
 
 ```
 index.html                     la página completa (HTML + CSS + JS inline)
-assets/certificados/           solo las versiones publicadas, redactadas (*-redacted.png)
+assets/certificados/           Hixec completos (hixec-*.png) + el título redactado (*-redacted.png)
 assets/fonts/                  Iosevka y Hack Nerd Font Mono, subconjuntos woff2 + nota de licencia
 verify/site_check.py           cheque determinista (estructura, accesibilidad, no-fugas)
 verify/build_fonts.js          regeneración de los subconjuntos (necesita red y npm)
@@ -24,7 +24,7 @@ TMPDIR=/tmp python3 verify/site_check.py
 ```
 
 Tiene que terminar en `RESULTADO: todo verde` (exit 0). Cubre: HTML balanceado, las seis imágenes de
-certificados con `alt`/`width`/`height`/`lazy` y solo desde `-redacted.png`, anclas internas resueltas,
+certificados con `alt`/`width`/`height`/`lazy`, la política de redactado por archivo y cada caja medida, anclas internas resueltas,
 assets locales presentes, cero recursos externos salvo enlaces `github.com`, contraste WCAG AA
 calculado sobre los tokens declarados en los dos esquemas, presupuesto de tamaño, barrido de
 identificadores personales e infraestructura sobre el texto versionable, y —si existen los originales
@@ -44,22 +44,36 @@ chromium --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
 
 ## Publicar los certificados
 
-El repo **solo** contiene los `.png` terminados en `-redacted.png`: sobre ellos se cubrieron el RUT,
-el número de registro, el ID de certificado y el QR de validación. Los originales con datos personales
-viven fuera del repo (`../certificados-src/`), y los PDF adentro del vault privado.
+Los cinco certificados Hixec se publican **completos** (`assets/certificados/hixec-*.png`): esas
+constancias muestran nombre, curso, fecha, firma, el código de validación HID y su **QR de
+verificación**, que decodifica a `https://hixec.com/verificar-certificado/<uid>`: el payload es el
+mismo uid del HID, y habilitar esa validación era justamente el objetivo. No llevan RUT (verificado
+sobre el texto de cada PDF: un único token, formato uid, en la línea de la firma).
 
-Comprobación rápida de que no se cuelen originales:
+Del certificado de título se publica la versión redactada
+(`assets/certificados/duocuc-titulo-ingenieria-informatica-redacted.png`): cubre el RUT, el número
+de registro y el QR, y deja visible el **ID de certificado**, que es el código que acepta la
+validación pública de Duoc UC. Su original, con RUT y QR a la vista, vive fuera del repo
+(`../certificados-src/`) y el PDF adentro del vault privado.
+
+Comprobación rápida de que no se cuele el original del título:
 
 ```sh
-grep -o 'assets/certificados/[^"]*' index.html | grep -v -- '-redacted' \
-  && echo "HAY originales referenciados" || echo "ok: solo redactados"
+ls assets/certificados | grep '^duocuc' | grep -v -- '-redacted' \
+  && echo "HAY original del título en el repo" || echo "ok: el título solo está redactado"
 ```
 
-Si agregás o cambiás un certificado, el redactado se regenera desde el PDF con `pdftoppm -png -r 150`
+Si cambiás el certificado de título, el redactado se regenera desde el PDF con `pdftoppm -png -r 150`
 y cajas dibujadas con `magick -draw "rectangle x0,y0 x1,y1"`, calculadas sobre `pdftotext -bbox` del
-propio PDF (multiplicando por `150/72`) y sobre la ubicación de los módulos del QR. Después,
-`verify/site_check.py` mide que cada caja sensible sea uniforme en la imagen publicada y variada en el
-original: si una caja quedó mal ubicada, el chequeo lo muestra. El PDF original nunca va al repo.
+propio PDF (multiplicando por `150/72`) y sobre la ubicación de los módulos del QR.
+`verify/site_check.py` mide región por región: que lo tapado sea uniforme en la imagen publicada y
+variado en el original; que la caja del QR siga cubriendo (se mide unos píxeles por dentro, así una
+caja corrida falla); y que la región del ID de certificado sea idéntica al original (`diff = 0 %`).
+Para los Hixec exige identidad de píxeles con el original. Además **decodifica** los QR con `zbarimg`:
+del título publicado no debe salir ningún símbolo, y de cada Hixec exactamente uno apuntando al
+endpoint de verificación del emisor. Sin `../certificados-src/` ni los PDF de origen
+(`GENTLE_CERT_SRC`), o sin `zbarimg` en el `PATH`, esas mediciones se declaran `SKIP`. El PDF
+original nunca va al repo.
 
 ## Tipografías
 
@@ -92,9 +106,11 @@ se muestra.
 `user-select:none`, menú contextual restringido en figuras y visor, marca de agua y 150 dpi son
 **fricción y atribución**, no protección: lo que el navegador pinta se puede guardar, y desde HTML/JS
 no existe forma de bloquear una captura de pantalla del sistema operativo. Por eso el texto visible no
-promete protección: dice que las imágenes son de referencia, que los datos personales están cubiertos y
-que **los archivos originales se adjuntan junto con el CV**. El repo tampoco contiene los originales:
-solo los 6 `-redacted.png`.
+promete protección: dice que los certificados Hixec se publican completos con su código de validación
+HID, que del certificado de título se cubren el RUT, el número de registro y el QR dejando visible el
+ID de validación, y que **los archivos originales se adjuntan junto con el CV**. El repo tampoco
+contiene el original del título: de los 6 PNG publicados, 5 son los Hixec sin redactar y el único
+`-redacted.png` es el certificado de título.
 
 ## Capturas de proyectos
 
