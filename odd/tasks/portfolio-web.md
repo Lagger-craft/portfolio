@@ -19,7 +19,7 @@ a usar"). Motivos declarados: Ubuntu y Fedora se dejaron por telemetría; Linux 
 porque "me parecia aburrido"; Nobara y otras distros inmutables como Bazzite se dejaron "por
 su misma arquitectura, no es personalizable"; se quedó con Arch y derivadas; Void Linux se
 probó "y me encanto su bajo consumo y su manera de manejar los servicios ya que no consumen
-tanto como con systemd"; hubo que volver a CachyOS "para probar y jugar al Fortnite ya que
+tanto como con systemd"; hubo que volver a CachyOS "para probar y jugar al [título que pide systemd] ya que
 pide Systemd".
 
 S4 (proyectos · estado real). En el portafolio y en el README de perfil los proyectos
@@ -119,7 +119,7 @@ tambien que mis self-host usan preferiblemente systemd." → el motivo se reescr
 técnica (units y timers de systemd para los stacks, y software cuyo soporte está atado a systemd, entre
 él juegos con anticheat) sin nombrar el juego como razón única; y queda explícito en el sitio y en el
 README de perfil que para self-hosting la preferencia es **systemd**, con runit solo como adaptación del
-host Void. La corrección anterior de S3 ("tuve que volver a Cachy para probar y jugar al Fortnite ya
+host Void. La corrección anterior de S3 ("tuve que volver a Cachy para probar y jugar al [título que pide systemd] ya
 que pide Systemd") se conserva en este Log como origen, pero el texto publicado cambia.
 
 S14 (personalidad visual con tipografía propia). Texto exacto del usuario: "Mi idea es seguir con el
@@ -301,7 +301,7 @@ variables de entorno de la sesión y con los recibos de revisión nativa, y el r
 externo` para los servidores siguió normal.
 L18 — Se reescribió la fila de CachyOS y la de Void en `#linux` del sitio, y las tablas equivalentes
 del README de perfil: el motivo publicado es técnico (systemd para units/timers y soporte atado a
-systemd), no "jugar a Fortnite". Además quedó explícita la preferencia de systemd para self-hosting en
+systemd), no "jugar a [un título concreto]". Además quedó explícita la preferencia de systemd para self-hosting en
 la tarjeta `Arranque y recuperación` del sitio, en la skill `Self-hosting` y en el README de perfil.
 L19 — Durante la redacción de S12 la sección `#ia` quedó con dos filas huérfanas y una tabla sin cerrar
 por ediciones encimadas; se reescribió la sección completa y se reverificó con el parseador de HTML
@@ -400,3 +400,11 @@ sin veredicto. Consecuencia registrada: S14-S17 quedan verificados por el checke
 probes de DOM/foco/zoom y los renders medidos por el padre, **sin** verifier independiente y **sin**
 recibo de revisión nativa para `f6c0039` (lineage `review-d4f907a48c32b57d` sigue abierto en
 `collecting`). Eso es disposición del usuario, no un paso pendiente que el padre vaya a reintentar.
+
+L32 — Suavizado de citas en este documento, por decisión explícita del usuario al ver que el repo público
+nombraba el juego: las tres ocurrencias del nombre propio de un videojuego se reemplazaron por
+"[título que pide systemd]" y "[un título concreto]". Esto **rompe deliberadamente la regla de cita
+textual** de S3, de L1 y de L18 en ese punto: la frase del usuario seguía diciendo que volvió a CachyOS
+para probar y jugar a un juego que exige systemd, y ese sentido se conserva. Las menciones genéricas a
+"juegos"/"videojuegos" que son parte del propio pedido (S13, S22) se dejan como están porque describen la
+instrucción, no el producto.
