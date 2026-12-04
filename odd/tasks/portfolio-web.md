@@ -337,3 +337,14 @@ columna y, bajo 34rem, las filas se apilan como bloques con la etiqueta delante 
 continuación se marcan con `data-label=""` para no leer una etiqueta sobre la nada. Medido a 500 px
 (el mínimo que reporta Chromium headless): `display:block` en las celdas, `position:absolute` en el
 `thead`, `::before` = "Rol ·", y `document.scrollWidth (485) <= innerWidth (500)`.
+
+L29 — Publicación. `github.com/Lagger-craft/portfolio` se creó **público** desde un snapshot sin
+historial (`git archive HEAD` en un directorio de trabajo aparte, un solo commit `d57cc3e`), con Pages
+en `main` / `(root)`: `https://lagger-craft.github.io/portfolio/` responde 200 y `status: built`. El
+repo de trabajo local conserva su historial (con los blobs defectuosos de `c54f5aa`) y **no tiene
+remoto configurado**, así que nada de eso se subió. El README de perfil se pusheó a `main`
+(`21a3039..b7c0600`) y el raw público coincide byte a byte con el local; la rama
+`profile-refresh` se borró después del fast-forward. Verificación del árbol publicado: solo los 6
+`*-redacted.png`, cero coincidencias de rutas privadas/IPs/IDs/teléfono/MAC en los 17 archivos de
+texto del snapshot (el único hit es el propio patrón `ghp_` dentro del barrido de
+`verify/site_check.py`), y el correo sigue siendo el único dato de contacto intencional.
