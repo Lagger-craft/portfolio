@@ -185,9 +185,10 @@ check("ServersLocal" in html_text and not re.search(r"/mnt/[\w-]+", html_text) a
 
 # ---------- S6: qué se cubre y qué se deja visible (requiere el origen, fuera del repo) ----------
 # Política (odd/tasks/portfolio-web.md, S6 y registro L31):
-#   * Hixec: se publica el original sin cajas. El único token sensible de esas constancias es el
-#     HID, que es justo el código de validación; no llevan RUT ni QR (verificado sobre el texto
-#     del propio PDF: 1 token, formato uid, en la línea de la firma).
+#   * Hixec: se publica el original sin cajas. No llevan RUT, y sí llevan un QR de verificación cuyo
+#     payload es el mismo uid del HID (`https://hixec.com/verificar-certificado/<uid>`): publicarlo es
+#     el objetivo, y se comprueba abajo decodificando las imagenes publicadas. (La version anterior de
+#     este comentario decia "no llevan RUT ni QR" y era falsa: se habia buscado el QR con texto.)
 #   * Certificado de título DuocUC: se cubren el RUT, el número de registro y el QR. Queda visible
 #     el ID de certificado, que es el código que acepta la validación pública de Duoc UC.
 if ORIG.is_dir() and SRC.is_dir():
@@ -291,6 +292,29 @@ if ZBAR:
           str({k: len(v) for k, v in hixec_qr.items()}))
 else:
     skips.append("S6 decodificacion de QR: sin zbarimg en el PATH (esperable en CI)")
+
+# ---------- S6: la afirmacion falsa sobre el QR de Hixec no vuelve como hecho ----------
+# El QR de Hixec existe y se publica a proposito. Donde aparezca "no llevan / no tienen / sin RUT ni
+# QR" tiene que haber una retractacion cerca (la prosa esta envuelta en varias lineas, asi que se mira
+# una ventana de texto y no una sola linea): si no, el repo publicado vuelve a mentir sobre algo que
+# cualquier visitante puede escanear.
+QR_MYTH = re.compile(r"(?:no llevan|no tienen|sin) RUT ni QR", re.I)
+RETRACTION = re.compile(r"fals[ao]|corregid|retractad|erronea|inexact", re.I)
+MYTH_WINDOW = 160
+
+
+def myth_hits(rel: str) -> list[str]:
+    body = (ROOT / rel).read_text(encoding="utf-8")
+    out = []
+    for m in QR_MYTH.finditer(body):
+        if not RETRACTION.search(body[max(0, m.start() - MYTH_WINDOW): m.end() + MYTH_WINDOW]):
+            out.append(f"{rel}:{body.count(chr(10), 0, m.start()) + 1}")
+    return out
+
+
+for myth_file in ("README.md", "index.html", "verify/site_check.py", "odd/tasks/portfolio-web.md"):
+    stale = myth_hits(myth_file)
+    check(not stale, f"S6 {myth_file}: ninguna afirmacion 'RUT ni QR' sin retractar", str(stale))
 
 # ---------- S23: la nota del promedio y los honores no vuelven al sitio ----------
 # Se prohíben las frases, no el número: escribir "5,6" en un archivo público sería otra manera de

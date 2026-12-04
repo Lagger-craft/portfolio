@@ -437,7 +437,9 @@ L33 — Sacar censura de los certificados. Texto exacto del usuario: "amigo  pue
 Investigación previa al cambio: lo que las cajas tapaban eran solo las llaves de búsqueda (número de
 registro, RUT, QR e ID), no el mérito; en la imagen del título se leen igual el título, la nota, la
 sede, la fecha y las firmas. Los cinco PDF Hixec no tienen RUT ni QR: el único token sensible es el
-HID, y es justamente el código de validación. Decisiones del usuario, una por pregunta: (1) publicar
+HID, y es justamente el código de validación. *(Lo de "ni QR" era falso y quedó corregido en L36: las
+constancias sí traen QR, y su payload es ese mismo uid.)* Decisiones del usuario, una por pregunta:
+(1) publicar
 los 5 Hixec como originales, (2) del título destapar **solo** el ID de certificado, dejando RUT,
 registro y QR cubiertos, (3) el prefijo `HXC-####` de los nombres de PDF es un código público de
 curso, no una fuga, así que `verify/site_check.py` los conserva. Implementación: los 5 PNG Hixec se
@@ -509,3 +511,65 @@ símbolos del título publicado y exactamente uno por Hixec apuntando al endpoin
 `zbarimg` en el `PATH` el chequeo se declara `SKIP`. Control que prueba que la regla no es decorativa:
 el mismo decodificador sobre el original privado del título devuelve un símbolo, así que publicar ese
 original fallaría el checker en vez de pasar.
+
+L37 — Publicación efectuada y corrección de mi propio reporte. `refs/heads/main` del repo publicado es
+`76eb885` (padre `cd3bcad`, árbol byte-idéntico a la cabeza de la rama de trabajo `81bcee5`), así que
+el snapshot que preparé en el clon del publicado se empujó desde afuera de esta sesión: el clon de
+trabajo no tiene remoto ni sesión de `gh`, y yo no corrí ningún push. Medido sobre lo que sirve Pages:
+el index referencia el título redactado y los 5 `hixec-*.png` originales; las 5 URLs viejas
+`hixec-*-redacted.png` responden 404; el sha256 de la imagen Hixec servida coincide con el original de
+fuera del repo (no hay recompresión, la "no pérdida de calidad" que reportó el usuario es literal); en
+la imagen del título servida la región del RUT, la del número de registro y la caja del QR dan
+uniformes (`uniq=1`) y `zbarimg` no decodifica ningún símbolo, mientras la región del ID de certificado
+da `uniq=228`. Con esto se cae una aserción que había escrito en el turno anterior: "el sitio todavía
+referencia los 6 `-redacted.png`" y "antes de cualquier push no hay nada publicado" dejaron de ser
+ciertas en el momento del push, y fue el verifier independiente el que lo detectó, no yo. Queda
+registrado también que el `REGISTRO N°` institucional de 2 dígitos en el encabezado de la hoja es
+visible en todas las versiones publicadas: no es el número de registro del título (6 dígitos, cubierto)
+y no participa de la validación, así que se cierra como no-fuga. Revisión nativa: sigue en la
+disposición de L35 (`nativeReviewOutcome: unavailable`, por decisión explícita del usuario), y el
+candidato ya publicado no se va a reabrir por cuenta del padre.
+
+L38 — Corrida 3 del verifier independiente (tarea `mx9bbhzr-3-uhy1`) sobre la corrección del QR y el
+estado publicado. Veredictos: ítems 2, 3, 4, 6, 7 y 8 `met`; ítem 1 `unmet`; ítem 5 `unverified`. Los
+dos primeros fueron los que me interesaban: (a) el checker en cuatro configuraciones, incluida `PATH`
+sin `zbarimg`, donde la decodificación se declara `SKIP` y el corriaje sigue saliendo 0; (b) el control
+RED del QR, que con el original privado del título plantado en el lugar del redactado falla
+`FAIL S6 del titulo publicado no se decodifica ningun QR — 1 simbolos` con exit 1 **aunque las
+mediciones de caja estén en `SKIP`**; (c) los cinco payloads decodificados coinciden con el uid
+impreso en cada imagen (`payload_uid == pdf_token`), sin correo ni teléfono, y el único tramo con forma
+de RUT (en el de Malware) no pasa el módulo 11; (d) el `REGISTRO N°` institucional de 2 dígitos no
+participa de ninguna instrucción de validación del documento, así que se cierra como no-fuga.
+
+Ítem 1 (`unmet`): quedaban **dos** frases que seguían afirmando lo falso, y no estaban en mi lista: el
+comentario del propio `verify/site_check.py` (que justo abajo decodifica QR) y la entrada `L33` de este
+documento. Corregidas ambas, y fijada la regla para que no vuelva: `S6 ... ninguna afirmacion 'RUT ni
+QR' sin retractar` barre README, `index.html`, el checker y este documento, y exige una retractación
+cerca de cada ocurrencia. Dos defectos míos aparecieron al correrla contra los textos reales: primero
+la busqué línea por línea (la prosa está envuelta y la retractación caía en la línea siguiente, así que
+ahora se mira una ventana de 160 caracteres), y después pedí `falsa` cuando el texto dice `falso`
+(ahora `fals[ao]|corregid|retractad|erronea|inexact`). Control: plantar una frase sin retractar en el
+README da `FAIL ... — ['README.md:142']` con exit 1; revertido, verde con 90 `ok` (81 `ok` + 1 `SKIP`
+en modo CI).
+
+Ítem 5 (`unverified`): mi frase "el QR no agrega datos personales, solo cambia cómo se accede al mismo
+uid" **no está probada**. La única request que el verifier pudo hacer al endpoint del emisor devolvió
+`403` con un intersticial de verificación de bots, sin servir la página real, así que no se sabe si
+esa página muestra datos del titular o pide sesión. Lo que sí está probado es que el payload no agrega
+identificadores: es el mismo uid que ya se ve impreso. Para cerrar ese hueco hace falta abrir el link
+en un navegador normal desde la cuenta del titular, y eso le toca al usuario; hasta entonces queda
+declarado `unverified`, no `met`. Corrección menor a una instrucción mía: el ejemplo `PATH=/usr/bin`
+para simular la ausencia de `zbarimg` no servía porque el binario está en `/usr/bin`.
+
+L39 — Frontera de slice y forma de entrega, medida (no estimada): la rama `feat/certificate-validation-policy`
+acumuló 454 líneas authored de texto en 6 commits sobre `main`, por encima del corte de ~400 que el
+orquestador usa como unidad revisable. Los cortes reales dentro de la rama son tres unidades
+comportamentales: `169553c` (política por documento + guard de regiones + copia del sitio), `81bcee5`
+(QR de Hixec: hecho corregido + decodificación `zbarimg` fijada) y `7a75e26` (retirar las dos frases
+falsas restantes + guard de la frase). La forma de entrega no es un PR de esta rama: el repo publicado
+es un clon aparte al que se le aplica `git archive` del árbol y se le commitea un solo snapshot sobre el
+`main` vivo (así entró `76eb885`), porque la historia local contiene el blob `c54f5aa` con el RUT
+legible y no debe volverse pública nunca. Consecuencia práctica: el árbol publicado quedó una entrada
+de log detrás de la rama y todavía repite la frase "no tienen RUT ni QR" en el comentario del checker y
+en `L33` de su propio documento —afirmación falsa, corregida en la rama con `7a75e26`—, y el siguiente
+snapshot corrige eso sin tocar las imágenes.
