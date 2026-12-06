@@ -581,3 +581,8 @@ El checker S7 se ajustó para aceptar enlaces `<a>` hacia
 `https://lagger-craft.github.io/` propio: la restricción existente apunta a
 recursos cargados (CDNs, fuentes remotas, analítica), no a destinos de
 hipervínculo; ningún recurso externo nuevo entra en la página.
+
+L41 (2026-12-06): Pedido del usuario: el link de OfertasTelefonos en el portfolio debe ser el de
+GitHub Pages. La tarjeta ahora muestra como enlace principal "Ver sitio en vivo —
+lagger-craft.github.io/OfertasTelefonos" y el repo queda como "Código: ...", además de mencionar
+las comparativas seleccionables (incluye Motorola Edge 40) en la descripción. site_check.py verde.
