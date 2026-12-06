@@ -573,3 +573,11 @@ legible y no debe volverse pública nunca. Consecuencia práctica: el árbol pub
 de log detrás de la rama y todavía repite la frase "no tienen RUT ni QR" en el comentario del checker y
 en `L33` de su propio documento —afirmación falsa, corregida en la rama con `7a75e26`—, y el siguiente
 snapshot corrige eso sin tocar las imágenes.
+
+L40 (2026-12-06): OfertasTelefonos quedó publicado en GitHub Pages
+(`https://lagger-craft.github.io/OfertasTelefonos/`, fuente `main` raíz, sin
+GitHub Actions). La tarjeta del sitio ahora enlaza esa URL además del repo.
+El checker S7 se ajustó para aceptar enlaces `<a>` hacia
+`https://lagger-craft.github.io/` propio: la restricción existente apunta a
+recursos cargados (CDNs, fuentes remotas, analítica), no a destinos de
+hipervínculo; ningún recurso externo nuevo entra en la página.

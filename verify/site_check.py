@@ -104,8 +104,8 @@ check(all(a in scan.ids for a in scan.anchors), "S8 anclas internas resueltas",
       str(sorted(set(scan.anchors) - scan.ids)))
 check(not [u for u in scan.local if not (ROOT / u[2:]).exists()], "S8 assets locales presentes",
       str([u for u in scan.local if not (ROOT / u[2:]).exists()]))
-check(all(tag == "a" and v.startswith("https://github.com/") for tag, v in scan.external),
-      "S7 sin recursos externos salvo enlaces a github.com", str(scan.external))
+check(all(tag == "a" and (v.startswith("https://github.com/") or v.startswith("https://lagger-craft.github.io/")) for tag, v in scan.external),
+      "S7 sin recursos externos salvo enlaces a github.com o Pages propio", str(scan.external))
 check("@import" not in html_text and not re.search(r"url\(\s*['\"]?https?://", html_text),
       "S7 sin @import ni url(http")
 check(len(html_text.encode()) < 400 * 1024, "S8 tamaño < 400 KB", f"{len(html_text.encode())} B")
