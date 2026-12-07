@@ -586,3 +586,14 @@ L41 (2026-12-06): Pedido del usuario: el link de OfertasTelefonos en el portfoli
 GitHub Pages. La tarjeta ahora muestra como enlace principal "Ver sitio en vivo —
 lagger-craft.github.io/OfertasTelefonos" y el repo queda como "Código: ...", además de mencionar
 las comparativas seleccionables (incluye Motorola Edge 40) en la descripción. site_check.py verde.
+
+L42 (2026-12-07): Pedido del usuario (verbatim): "si comitea y haz el push para que en el github
+pages se actualize." El sitio de OfertasTelefonos ya no se publica en GitHub Pages sino en Vercel
+(`https://ofertas-telefonos.vercel.app`, proyecto `ofertas-telefonos`, deploy manual con
+`vercel deploy --prod`), así que el enlace principal de la tarjeta pasa de la URL de Pages a la de
+Vercel y el repo queda como "Código: ...". El whitelist de S7 en site_check.py suma ese dominio
+(misma lógica de L40: la restricción apunta a recursos cargados, no a destinos de hipervínculos).
+La edición se hizo sobre `origin/main` (historia publicada y limpia) en un worktree aparte, porque
+la rama local `feat/certificate-validation-policy` divergió (36/9) y su historia contiene el blob
+sensible de L33 que nunca debe publicarse; los intentos previos de edición sobre esa rama se
+revirtieron para no duplicar numeración. site_check.py verde antes del push.
