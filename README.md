@@ -115,12 +115,12 @@ contiene el original del título: de los 6 PNG publicados, 5 son los Hixec sin r
 ## Capturas de proyectos
 
 Hoy las tarjetas de proyecto son de solo texto. Para sumar capturas, ponelas en
-`assets/projects/<slug>.png` (`ana`, `ofertas-telefonos`, `mi-boleta`, `immich-gallery`,
+`assets/projects/<slug>.png` (`nova`, `ofertas-telefonos`, `mi-boleta`, `immich-gallery`,
 `mango-desktop`) y agregá en la tarjeta:
 
 ```html
-<img src="./assets/projects/ana.png" width="1280" height="800" loading="lazy" decoding="async"
-     alt="Captura de Ana: <qué se ve en la imagen>">
+<img src="./assets/projects/nova.png" width="1280" height="800" loading="lazy" decoding="async"
+     alt="Captura de Nova: <qué se ve en la imagen>">
 ```
 
 Reglas: `alt` descriptivo de verdad, `width`/`height` declarados (evita el salto de layout) y nada de

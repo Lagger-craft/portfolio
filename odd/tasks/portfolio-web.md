@@ -24,7 +24,7 @@ pide Systemd".
 
 S4 (proyectos · estado real). En el portafolio y en el README de perfil los proyectos
 aparecen con su estado actual, según el texto exacto del usuario:
-- `Ana` — activo.
+- `Ana` → `Nova` — activo (proyecto renombrado y reescrito en Rust; ver L43).
 - `OfertasTelefonos` — activo.
 - `mango-desktop` -> "Cambie a hyprland y no recivira mantenimiento hasta nuevo aviso." →
   estado: sin mantenimiento (migração a Hyprland).
@@ -597,3 +597,21 @@ La edición se hizo sobre `origin/main` (historia publicada y limpia) en un work
 la rama local `feat/certificate-validation-policy` divergió (36/9) y su historia contiene el blob
 sensible de L33 que nunca debe publicarse; los intentos previos de edición sobre esa rama se
 revirtieron para no duplicar numeración. site_check.py verde antes del push.
+
+L43 (2026-12-14): Pedido del usuario (verbatim): "Amigo puedes actualizar mi portfolio para el
+proyecto que habla de Ana ahora sea de Nova :https://github.com/Lagger-craft/Nova". La tarjeta de
+`Ana` pasa a `Nova` con descripción nueva según el README del repo (app de asistente nativa en
+Rust/GPUI, fork de Gentle Shell GPUI: overlay waifu, voz local con voxtype + Kokoro, push-to-talk
+`SUPER+Z`, LLM multi-proveedor por TOML y tools de clima/búsqueda/música), tag
+`Rust · GPUI · Wayland · voz local` y enlace a `github.com/Lagger-craft/Nova`. Se actualizan
+también la mención de Wayland (ya no se afirma "probada a diario sobre kwin_wayland": el README
+habla de portal GlobalShortcuts con fallback X11 y soporte Hyprland) y el ejemplo de capturas del
+README del sitio (slug `ana` → `nova`). El estado se mantiene "Activo": el repo declara work in
+progress con la ronda de voz en pruebas, no beta cerrada.
+
+L44 (2026-12-14): Pedido del usuario: "Esta bien, puedes actualizar el repo. Tambien si quieres
+detellar en que escritorio se probo es en archlinux con Niri." La tarjeta de Nova suma "Probada a
+diario en Arch Linux + Niri" y la mención de Wayland queda: Nova corre a diario en Arch Linux +
+Niri (sin portal GlobalShortcuts, se bindea `nova --talk`), y el portal con fallback a X11 cubre
+Hyprland y KDE Plasma 6. Se corrigió el uso de backticks visibles por `<code>` (el sitio no usa
+backticks en texto visible). Commit y push a `main` para actualizar GitHub Pages.
