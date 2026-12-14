@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Chequeos del sitio: autocontenido, accesibilidad estructural y no-fuga de identificadores.
 
-Corre sin red y sin dependencias. Las cajas de redacción de los certificados solo se miden si
-existe el directorio de origen (../certificados-src), que NO forma parte del repo público; en su
-ausencia el chequeo se informa como SKIP y no como paso.
+Corre sin red y sin dependencias. La identidad pixel a pixel de los 6 PNG publicados contra un
+render del PDF original solo se mide si existe el vault (`GENTLE_CERT_SRC`, por defecto
+`~/vault-privado/certificados`), que NO forma parte del repo público; en su ausencia el chequeo se
+informa como SKIP y no como paso.
 
 Uso:  python3 verify/site_check.py        (exit 0 = todo verde)
 """
@@ -13,13 +14,13 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Los PDF originales viven en el vault privado, fuera de este repo. Se leen solo si existen;
 # GENTLE_CERT_SRC permite apuntarlos sin hardcodear la ruta de una máquina.
 SRC = Path(os.environ.get("GENTLE_CERT_SRC", str(Path.home() / "vault-privado/certificados")))
-ORIG = ROOT.parent / "certificados-src"
 fails: list[str] = []
 skips: list[str] = []
 
@@ -89,16 +90,15 @@ check(all(i.get("alt") and i.get("width") and i.get("height") for i in scan.imgs
       "S8 cada img con alt + width + height")
 check(all(i.get("loading") == "lazy" for i in scan.imgs), "S8 todas lazy")
 def cert_policy(src: str) -> bool:
-    """S6 (odd/tasks/portfolio-web.md, L31): el título se publica redactado; las constancias
-    Hixec se publican como originales, así que un nombre `-redacted` sería una mentira."""
+    """S6 (odd/tasks/portfolio-web.md, S6 y L45): los seis certificados se publican como originales,
+    sin cajas ni redacción; un nombre `-redacted` sería una mentira sobre lo que hay en el archivo."""
     if "certificados/" not in src:
         return True
-    redacted = src.endswith("-redacted.png")
-    return redacted if src.startswith("./assets/certificados/duocuc-titulo") else not redacted
+    return not src.endswith("-redacted.png")
 
 
 check(all(cert_policy(i.get("src", "")) for i in scan.imgs),
-      "S6 título redactado y Hixec sin redactar, según la política",
+      "S6 los seis certificados se publican sin redacción",
       str([i.get("src") for i in scan.imgs if not cert_policy(i.get("src", ""))]))
 check(all(a in scan.ids for a in scan.anchors), "S8 anclas internas resueltas",
       str(sorted(set(scan.anchors) - scan.ids)))
@@ -174,49 +174,34 @@ check(where == ["index.html"], "S3 el correo aparece solo en index.html", str(wh
 
 # ---------- S6/S10: el repo no contiene material sensible ----------
 certs = [p for p in (ROOT / "assets" / "certificados").iterdir() if p.is_file()]
-title_raw = [p.name for p in certs
-             if p.name.startswith("duocuc-titulo") and p.suffix == ".png" and not p.name.endswith("-redacted.png")]
+title_pngs = sorted(p.name for p in certs
+                    if p.name.startswith("duocuc-titulo") and p.suffix == ".png")
 check(len(certs) == 6, "S6 exactamente 6 archivos de certificados publicados", str([p.name for p in certs]))
-check(not title_raw, "S6 el original del título (RUT, registro y QR a la vista) no está en el repo", str(title_raw))
+check(title_pngs == ["duocuc-titulo-ingenieria-informatica.png"],
+      "S6 el titulo se publica completo, sin caja ni sufijo -redacted", str(title_pngs))
 fonts = sorted(p.name for p in (ROOT / "assets" / "fonts").iterdir() if p.is_file())
 check(len(fonts) == 5, "S14 cuatro woff2 auto-hospedados + nota de licencia", str(fonts))
 check("ServersLocal" in html_text and not re.search(r"/mnt/[\w-]+", html_text) and not re.search(r"/home/[\w.-]+", html_text),
       "S10 servidores mencionados sin exponer rutas de montaje ni de home")
 
-# ---------- S6: qué se cubre y qué se deja visible (requiere el origen, fuera del repo) ----------
-# Política (odd/tasks/portfolio-web.md, S6 y registro L31):
-#   * Hixec: se publica el original sin cajas. No llevan RUT, y sí llevan un QR de verificación cuyo
-#     payload es el mismo uid del HID (`https://hixec.com/verificar-certificado/<uid>`): publicarlo es
-#     el objetivo, y se comprueba abajo decodificando las imagenes publicadas. (La version anterior de
-#     este comentario decia "no llevan RUT ni QR" y era falsa: se habia buscado el QR con texto.)
-#   * Certificado de título DuocUC: se cubren el RUT, el número de registro y el QR. Queda visible
-#     el ID de certificado, que es el código que acepta la validación pública de Duoc UC.
-if ORIG.is_dir() and SRC.is_dir():
-    SENS = re.compile(r"^(?:\d{7,8}-[\dK]|\d{6,}|[0-9A-F-]{18,})$")
-    # etiqueta de la misma línea que marca "esto es el código de validación, se muestra"
-    VALIDATION_LABELS = {"ID", "HID"}
-    # El QR del título es una imagen, no texto: su caja se expresa como fracción de la hoja, así
-    # sigue midiendo igual si el render cambia de resolución. Se mide unos píxeles por dentro, que
-    # es el lado seguro: una caja mal ubicada muestra variedad y el chequeo falla.
-    TITLE_QR = (112 / 1240, 1062 / 1755, 337 / 1240, 1293 / 1755)
-    QR_INSET = 4
-    PAIRS = [
-        ("Certificado-Titulo.pdf", "duocuc-titulo-ingenieria-informatica", True),
-        ("lagger-Ciberseguridad-y-Privacidad-101-HXC-3388-Hixec.pdf", "hixec-cyber-privacidad-101", False),
-        ("lagger-Ciberseguridad-y-Privacidad-202-HXC-3388-Hixec.pdf", "hixec-cyber-privacidad-202", False),
-        ("lagger-Ciberseguridad-y-Privacidad-303-HXC-3388-Hixec.pdf", "hixec-cyber-privacidad-303", False),
-        ("lagger-Deteccion-y-Proteccion-Contra-Malware-HXC-3388-Hixec.pdf", "hixec-malware-deteccion-proteccion", False),
-        ("lagger-Redes-para-Hacking-Etico-HXC-1133-Hixec.pdf", "hixec-redes-hacking-etico", False),
-    ]
+# ---------- S6: los 6 PNG publicados son idénticos a su origen (requiere el vault) ----------
+# Política (odd/tasks/portfolio-web.md, S6 y registro L45): ya no se publica ningún redactado. El
+# título de DuocUC sale completo —RUT, número de registro y QR a la vista— porque el usuario decidió
+# que vale más mostrarlo entero que mandarlo por aparte; los Hixec siempre salieron completos. La
+# referencia es un render fresco del PDF del vault (GENTLE_CERT_SRC), no un PNG suelto: así el
+# chequeo prueba que lo publicado sale del PDF oficial y no de una imagen manipulada.
+PDFS = {
+    "duocuc-titulo-ingenieria-informatica": "Certificado-Titulo.pdf",
+    "hixec-cyber-privacidad-101": "lagger-Ciberseguridad-y-Privacidad-101-HXC-3388-Hixec.pdf",
+    "hixec-cyber-privacidad-202": "lagger-Ciberseguridad-y-Privacidad-202-HXC-3388-Hixec.pdf",
+    "hixec-cyber-privacidad-303": "lagger-Ciberseguridad-y-Privacidad-303-HXC-3388-Hixec.pdf",
+    "hixec-malware-deteccion-proteccion": "lagger-Deteccion-y-Proteccion-Contra-Malware-HXC-3388-Hixec.pdf",
+    "hixec-redes-hacking-etico": "lagger-Redes-para-Hacking-Etico-HXC-1133-Hixec.pdf",
+}
 
+if SRC.is_dir() and shutil.which("pdftoppm") and shutil.which("magick"):
     def region_geom(a: int, b: int, c: int, d: int) -> str:
         return f"{c - a}x{d - b}+{a}+{b}"
-
-    def stat(img: Path, geom: str) -> tuple[float, int]:
-        o = subprocess.run(["magick", str(img), "-crop", geom, "+repage",
-                            "-format", "%[fx:standard_deviation] %k", "info:"],
-                           capture_output=True, text=True).stdout.split()
-        return float(o[0]), int(o[1])
 
     def diff_pct(a: Path, b: Path, geom: str) -> float:
         """Porcentaje de píxeles de la región que difieren entre las dos imágenes."""
@@ -226,53 +211,28 @@ if ORIG.is_dir() and SRC.is_dir():
                            capture_output=True, text=True).stdout
         return float(o)
 
-    for pdf, slug, redacted in PAIRS:
-        pub = ROOT / "assets" / "certificados" / (f"{slug}-redacted.png" if redacted else f"{slug}.png")
-        orig = ORIG / f"{slug}.png"
-        W, H = (int(v) for v in subprocess.run(["magick", "identify", "-format", "%w %h", str(pub)],
-                                               capture_output=True, text=True).stdout.split())
-        if not redacted:
-            d = diff_pct(pub, orig, region_geom(0, 0, W, H))
-            check(d == 0.0, f"S6 {slug} publicado como original, sin cajas", f"{d}% de pixeles distintos")
-            continue
-        bbox = subprocess.run(["pdftotext", "-bbox", str(SRC / pdf), "-"],
-                              capture_output=True, text=True).stdout
-        pw = float(re.search(r'width="([\d.]+)"', bbox).group(1))
-        ph = float(re.search(r'height="([\d.]+)"', bbox).group(1))
-        sx, sy = W / pw, H / ph
-        words = [(float(a), float(b), float(c), float(d), t) for a, b, c, d, t in
-                 re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>', bbox)]
-        for a, b, c, d, t in words:
-            if not SENS.match(t):
+    with tempfile.TemporaryDirectory(prefix="cert-orig-") as td:
+        for slug, pdf in PDFS.items():
+            src, pub = SRC / pdf, ROOT / "assets" / "certificados" / f"{slug}.png"
+            if not src.is_file():
+                check(False, f"S6 {pdf} presente en el vault", str(src))
                 continue
-            geom = region_geom(int(a * sx), int(b * sy), int(c * sx) + 1, int(d * sy) + 1)
-            cy = (b + d) / 2
-            line = {w for wa, wb, wc, wd, w in words if abs((wb + wd) / 2 - cy) < 4 and wa < a - 1}
-            sd_o, u_o = stat(orig, geom)
-            if line & VALIDATION_LABELS:
-                sd_p, u_p = stat(pub, geom)
-                d = diff_pct(pub, orig, geom)
-                check(d == 0.0 and u_p > 2 and sd_p > 0.05,
-                      f"S6 {slug} código de validación visible", f"diff={d}% uniq={u_p} sd={sd_p}")
-            else:
-                sd_p, u_p = stat(pub, geom)
-                check(sd_p < 0.6 and u_p <= 2 and sd_o > 0.05 and u_o > 2,
-                      f"S6 {slug} clave personal de {len(t)} dígitos cubierta",
-                      f"pub sd={sd_p} uniq={u_p} · orig sd={sd_o} uniq={u_o}")
-        qx0, qy0, qx1, qy1 = (round(TITLE_QR[0] * W), round(TITLE_QR[1] * H),
-                               round(TITLE_QR[2] * W), round(TITLE_QR[3] * H))
-        qgeom = region_geom(qx0 + QR_INSET, qy0 + QR_INSET, qx1 - QR_INSET, qy1 - QR_INSET)
-        sd_p, u_p = stat(pub, qgeom)
-        sd_o, u_o = stat(orig, qgeom)
-        check(sd_p < 0.6 and u_p <= 2 and sd_o > 0.05 and u_o > 2,
-              "S6 duocuc QR de validación cubierto", f"pub sd={sd_p} uniq={u_p} · orig sd={sd_o} uniq={u_o}")
+            out = Path(td) / slug
+            subprocess.run(["pdftoppm", "-png", "-r", "150", "-singlefile", str(src), str(out)],
+                           check=True, capture_output=True)
+            W, H = (int(v) for v in subprocess.run(
+                ["magick", "identify", "-format", "%w %h", str(pub)],
+                capture_output=True, text=True).stdout.split())
+            d = diff_pct(pub, out.with_suffix(".png"), region_geom(0, 0, W, H))
+            check(d == 0.0, f"S6 {slug} publicado idéntico al render del PDF",
+                  f"{d}% de pixeles distintos")
 else:
-    skips.append("S6 medición de cajas: sin ../certificados-src ni PDFs de origen (esperable en CI)")
+    skips.append("S6 identidad contra el vault: sin GENTLE_CERT_SRC ni pdftoppm/magick (esperable en CI)")
 
 # ---------- S6: el QR que se publica es el que se quiere publicar ----------
-# Las cajas se miden por pixeles arriba; aca se decodifica de verdad, porque una caja uniforme mal
-# ubicada dejaria un QR legible. En los Hixec el QR ES el codigo de validacion que el usuario eligio
-# mostrar: se exige que decodifique al endpoint publico del emisor, y que del titulo no salga ninguno.
+# Las cajas ya no existen: se decodifica de verdad, porque una imagen manipulada podria dejar un QR
+# legible donde no deberia haberlo. El QR ES el codigo de validacion que el usuario eligio mostrar:
+# el titulo debe apuntar al endpoint de Duoc UC y cada Hixec al del emisor, uno por imagen.
 ZBAR = shutil.which("zbarimg")
 if ZBAR:
     def qr_payloads(img: Path) -> list[str]:
@@ -280,8 +240,10 @@ if ZBAR:
         return [ln.strip() for ln in o.stdout.splitlines() if ln.strip()]
 
     title_qr = qr_payloads(ROOT / "assets" / "certificados"
-                           / "duocuc-titulo-ingenieria-informatica-redacted.png")
-    check(title_qr == [], "S6 del titulo publicado no se decodifica ningun QR",
+                           / "duocuc-titulo-ingenieria-informatica.png")
+    check(len(title_qr) == 1
+          and title_qr[0].startswith("https://certificadovalida.duoc.cl/ValidacionQr?id="),
+          "S6 el titulo publicado decodifica el QR de validacion de Duoc UC",
           f"{len(title_qr)} simbolos")
 
     hixec_qr = {p.name: qr_payloads(p)
@@ -331,8 +293,8 @@ hixec_pub = sorted(p.name for p in certs if p.name.startswith("hixec-") and p.su
 check(len(hixec_pub) == 5 and not [n for n in hixec_pub if n.endswith("-redacted.png")],
       "S6 los 5 Hixec se publican como originales, sin sufijo -redacted", str(hixec_pub))
 redacted_pub = sorted(n for n in (p.name for p in certs) if n.endswith("-redacted.png"))
-check(redacted_pub == ["duocuc-titulo-ingenieria-informatica-redacted.png"],
-      "S6 el único -redacted del repo es el certificado de título", str(redacted_pub))
+check(redacted_pub == [],
+      "S6 ningún PNG publicado conserva el sufijo -redacted", str(redacted_pub))
 check("solo los 6 `-redacted.png`" not in readme_text,
       "S6 el README no afirma que los 6 certificados estén redactados")
 

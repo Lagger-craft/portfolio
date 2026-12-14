@@ -40,8 +40,8 @@ aparecen con su estado actual, según el texto exacto del usuario:
 S5 (certificados). Mostrar los certificados que viven en
 `<vault privado>/certificados` para comunicar conocimiento
 básico de ciberseguridad, además del título profesional. Datos leídos de los PDF (el número de
-registro se omite de este documento y ningún valor de identificación se copia acá: viven solo en
-el vault; el ID de certificado del título se muestra en la imagen publicada, ver S6):
+registro y el RUT se omiten de este documento y ningún valor de identificación se copia acá: viven
+solo en el vault; la imagen publicada del título los muestra completos, ver S6 y L45):
 - DuocUC — Certificado de Título, título de Ingeniero en Informática, Nota de Titulación 5,6,
   emitido en Santiago de Chile el 2026-10-03, validable por QR y por el ID de certificado en el
   sitio de Duoc.
@@ -49,26 +49,27 @@ el vault; el ID de certificado del título se muestra en la imagen publicada, ve
 - Hixec — Detección y Protección contra Malware (2026-05-20).
 - Hixec — Redes para Hacking Ético (2026-09-03).
 
-S6 (privacidad de los assets). Política por documento, redefinida por el usuario al pedir sacar la
-censura de los certificados (ver L33). Ningún asset publicado puede llevar identificadores que
-permitan reconstruir el RUT completo o levantar el registro oficial sin que el usuario lo decida:
-el RUT verificado por módulo 11 hace que el número de documento + dígito verificador no puedan
-quedar visibles, tampoco el número de registro del título, tampoco un QR decodificable. Dentro de
-eso, la señal de originalidad se recupera mostrando los códigos de validación que no exponen RUT:
+S6 (privacidad de los assets). Política por documento, redefinida dos veces por el usuario: primero
+al pedir sacar la censura de los certificados (L33) y después al decidir publicar el título
+completo (L45). Regla vigente: **los seis certificados se publican íntegros**, sin cajas ni
+redacción, porque el usuario prefirió mostrarlos enteros antes que censurarlos y mandarlos por
+aparte. Qué se publica lo decide el usuario y queda registrado en el Log; el repo no decide nada
+por su cuenta:
 - Hixec (5 constancias): se publican como **originales, sin cajas**. Sus PDF no tienen RUT: el único
   token sensible es el HID (uid de 25 caracteres en la línea de la firma). Cada constancia trae además
   su **QR de verificación**, cuyo payload es ese mismo uid (`https://hixec.com/verificar-certificado/
   <uid>`, decodificado con `zbarimg`): habilitar esa validación era el objetivo del cambio, así que el
   QR de Hixec no es una fuga. La afirmación anterior de S6 ("no tienen RUT ni QR") era falsa y quedó
   corregida acá; se sostuvo solo porque se había buscado el QR leyendo texto con `pdftotext`, que no
-  ve imágenes. Publicada la imagen original, el archivo ya no se llama `*-redacted.png`.
-- DuocUC (título): se publica la versión redactada con RUT, número de registro y QR cubiertos, y con
-  el **ID de certificado visible**, que es el código que acepta la validación pública de Duoc UC. Su
-  original (con RUT y QR) y su PDF quedan solo en `../certificados-src/` y en el vault privado.
-- `verify/site_check.py` mide cuatro cosas región por región: caja cubierta = uniforme en lo
-  publicado y variado en el original; código de validación visible = idéntico al original
-  (`diff = 0 %`); Hixec = identidad de píxeles con el original. La caja del QR se mide unos píxeles
-  por dentro, así una caja corrida falla en vez de pasar.
+  ve imágenes.
+- DuocUC (título): se publica **completo**, con RUT, número de registro y QR a la vista, más el ID de
+  certificado visible. Su QR decodifica a `https://certificadovalida.duoc.cl/ValidacionQr?id=…`, el
+  endpoint de validación pública de Duoc UC. Decisión del usuario en L45. El PDF original vive solo en
+  el vault privado (`GENTLE_CERT_SRC`) y nunca entra al repo.
+- `verify/site_check.py` comprueba identidad de píxeles de cada PNG publicado contra un render del
+  PDF del vault (`pdftoppm -png -r 150 -singlefile`) y **decodifica** los QR con `zbarimg`: uno por
+  imagen, hacia el endpoint del emisor (Duoc UC para el título). Sin el vault ni `zbarimg`, esas
+  mediciones se declaran `SKIP`.
 
 S7 (web como curriculum). El sitio es una sola página estática servida por GitHub Pages,
 autocontenida: sin CDNs, sin fuentes remotas, sin analítica. Debe presentar: presentación,
@@ -223,11 +224,11 @@ valor 5,6 sigue apareciendo solo dentro de la imagen del certificado, que es el 
 - T2 — Sitio: `index.html` + `assets/` en `<repo del portafolio>`, según
   S4-S10. Spec: este documento, T2, S4-S10.
 - T3 — Assets de certificados (S5, S6). Hecho por el padre; están en
-  `portfolio/assets/certificados/`: los 5 Hixec como originales (`hixec-*.png`) y el título
-  redactado con el ID visible (`duocuc-titulo-ingenieria-informatica-redacted.png`).
+  `portfolio/assets/certificados/`: los 6 como originales (`hixec-*.png` y
+  `duocuc-titulo-ingenieria-informatica.png`), sin redacción desde L45.
 - T4 — `README.md` del repo portfolio con instrucciones de publicación en Pages, la regla de
-  reemplazo de capturas en `assets/projects/` y la nota de que las imágenes publicadas son las
-  redactadas.
+  reemplazo de capturas en `assets/projects/` y la nota de que los 6 certificados se publican
+  completos.
 - T5 — Sección `#servidores` del sitio y línea de homelab en el README de perfil (S10), con el
   mapa que devolvió la exploración de `ServersLocal`. Status: done (commits `c54f5aa`,
   y el aviso de no-publicar-IPs como nota del sitio).
@@ -615,3 +616,17 @@ diario en Arch Linux + Niri" y la mención de Wayland queda: Nova corre a diario
 Niri (sin portal GlobalShortcuts, se bindea `nova --talk`), y el portal con fallback a X11 cubre
 Hyprland y KDE Plasma 6. Se corrigió el uso de backticks visibles por `<code>` (el sitio no usa
 backticks en texto visible). Commit y push a `main` para actualizar GitHub Pages.
+
+L45 (2026-12-14): Pedido del usuario (verbatim): "Tambien quita la censura del certificado de
+titulacion de Ingenieria informatica. Ya que es mayor problema tenerlo censurado para mostrar a un
+empleador que tenerlo censurado y mandarlo por aparte." Reversa la política de redacción del título
+de S6 (L33): se publica `assets/certificados/duocuc-titulo-ingenieria-informatica.png` completo
+(RUT, número de registro y QR a la vista), regenerado desde el PDF del vault con `pdftoppm -png -r
+150 -singlefile`, idéntico byte a byte a ese render y con un QR que decodifica al endpoint de
+validación de Duoc UC. Se elimina el archivo `-redacted.png` y con él toda la lógica de cajas de
+`verify/site_check.py`: el chequeo pasa a exigir identidad de píxeles de los 6 PNG contra un render
+del PDF del vault (`GENTLE_CERT_SRC`) más decodificación de QR, y a fallar si queda cualquier
+`-redacted` publicado. Se actualizan los textos visibles de `index.html` (comentario de cabecera,
+nota de la sección, `alt` y párrafo de cierre) y las secciones de `README.md`. Consecuencia asumida
+por el usuario: el RUT queda público de forma permanente en la historia del repo; el PDF original
+sigue solo en el vault.
